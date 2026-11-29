@@ -81,7 +81,9 @@ The AG 5900 gave exactly the same replies, so bypass is off on all its pairs too
 | 3 | `0x04` | ETH4 + ETH5, `igb4` + `igb5` |
 | 4 | `0x08` | None. The write doesn't stick: `0x08` reads back as `0x00`, and `0x0f` as `0x07`. |
 
-The controller reports 4 pairs, but only 3 can be set, so the board likely has no relay for pair 4. I saw each pair disconnect its two ports. With pair 3 engaged, a PC on ETH4 reached my home router through a switch on ETH5, so traffic passes straight through the relays. I haven't mapped the EG 6000. It has the same controller and might use the same layout, but its ports are numbered differently.
+The controller reports 4 pairs, but only 3 can be set, so the board likely has no relay for pair 4. I saw each pair disconnect its two ports. I haven't mapped the EG 6000. It has the same controller and might use the same layout, but its ports are numbered differently.
+
+For example, with pair 3 (ETH4 + ETH5) engaged, traffic passes straight through the relay. So a PC on ETH4 ignores the 5900 and is connected to whatever's on ETH5.
 
 ## How to map the pairs to ports
 
