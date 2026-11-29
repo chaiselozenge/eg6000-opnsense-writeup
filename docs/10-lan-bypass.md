@@ -133,7 +133,11 @@ I mapped the pairs on the AG 5900, not on the EG 6000, because mapping needs a w
    sh /root/bpmap.sh
    ```
 
-   Each line shows the engaged pair mask and the link state of every `igb` port. The relays click as they switch. When a pair is engaged, its relays disconnect both of its ports from their NICs, so the cabled port drops to `no` on that pair's line. Move the cable to the next port and run it again.
+   Each line shows the engaged pair mask and the link state of every `igb` port. 
+   
+   The relays click as they switch!
+   
+   When a pair is engaged, its relays disconnect both of its ports from their NICs, so the cabled port drops to `no` on that pair's line. Move the cable to the next port and run it again.
 
 4. Check that all three settings are back to 0:
 
