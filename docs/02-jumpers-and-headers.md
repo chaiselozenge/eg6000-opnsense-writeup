@@ -73,5 +73,5 @@ I didn't test this header, and once the BIOS is on the serial console you don't 
 | Top LED | Power |
 | Middle LED | System status. I use it as a WAN light. See [section 8](08-status-led.md). |
 | Bottom LED | Disk activity |
-| Reset pinhole | With J6 on 2-3, the default, the switch is a plain input. Software has to read it, and OPNsense doesn't, so pressing it does nothing. With some code, I use the switch to wake the LCD backlight. See [section 7](07-lcd.md#optional-wake-the-backlight-with-the-reset-switch). |
+| Reset pinhole | With J6 on 2-3, the default, the switch is a plain input. Pressing it does nothing. Software has to read it, and OPNsense doesn't see it. With some code, I use the switch to wake the LCD backlight. See [section 7](07-lcd.md#optional-wake-the-backlight-with-the-reset-switch). |
 | Rear power switch | Performs a proper shutdown of OPNsense |
