@@ -22,7 +22,9 @@ You only use these when repeating the hardware checks discussed on this page:
 | As shipped | Intel Core i3-7101E, a Kaby Lake CPU with 2 cores, 4 threads, 3.9 GHz and no turbo, plus one 4 GB Transcend TS512MLH72V1H DDR4 ECC stick, running at 2133 MT/s. ECC is supported. |
 | Similar hardware | The WatchGuard Firebox M370, M470, and M570 use a very similar board. The WGXepc tool identifies those Fireboxes by the SMBIOS product name `NCB-4210WG`. See [section 13](13-m570.md) for the M570 and [section 14](14-m370.md) for the M370. |
 
-## CPU microcode check
+## Microcode in the stock BIOS
+
+This is reference only, with nothing to do. It shows which CPU families the stock BIOS carries microcode for.
 
 I dumped the BIOS from Windows PE with a current AMI AFU, using `AFUWINx64 /O`. MCExtractor on the 6 MB BIOS region found these entries:
 

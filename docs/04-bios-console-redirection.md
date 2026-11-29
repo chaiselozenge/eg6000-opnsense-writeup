@@ -8,7 +8,7 @@ There are two ways to change the setting:
 
 | Route | What it needs | Tested on |
 |---|---|---|
-| [External programmer](#procedure) | A Raspberry Pi Pico, a test clip, and access to the chip under the motherboard or using the `SPIROM1` header. A bad write can always be undone. | The AG 5900 and an EG 6000 |
+| [External programmer](#programmer-route-patch-the-setting) | A Raspberry Pi Pico, a test clip, and access to the chip under the motherboard or using the `SPIROM1` header. A bad write can always be undone. | The AG 5900 and an EG 6000 |
 | [AMI's flash tool from Windows PE](#alternative-amis-flash-tool-from-windows-pe) | A Windows PC and a USB stick. The board stays in the chassis. Without a programmer, a bad write might not be recoverable. | EG 6000 |
 
 I recommend the programmer route as it's cheap insurance to a full recovery.
@@ -53,7 +53,9 @@ Leave chip pins 3 and 7, WP and HOLD, unconnected. The board's own pull-up resis
 
 To find the Pico's pins, hold it component side up with the USB connector at the top. Pins 1–20 run down the left side, and pins 21–40 run up the right side.
 
-## Procedure
+## Programmer route: patch the setting
+
+This is the recommended route. It reads the chip, patches the setting in the copy, and writes it back, and the original read is your undo.
 
 1. Load the Pico firmware. Hold BOOTSEL while you plug the Pico into USB, then copy `pico_serprog.uf2` to the `RPI-RP2` drive that appears.
 2. Disconnect all power from the target board: pull the power cord and remove the CMOS battery. The Pico powers the chip through VCC.
@@ -196,7 +198,7 @@ The goal is to change one byte, the **Console Redirection** setting, from `00` t
 Steps 2 to 4, finding the setting and its copies, are the fiddly part. A tool like Claude managed this task nicely.
 
 1. Make a working copy. Copy `eg.rom` to `eg-console.rom` in the same folder, and make every change in `eg-console.rom` only. `eg.rom` stays untouched as your undo image.
-2. Find the setting's position inside the settings. On the EG 6000 BIOS, ROM ID `NCA-4210B-NM1 Ver.BG0`, it's `0x1080`. For any other BIOS build, find it with IFRExtractor-RS, as in step 6 of the [programmer route](#procedure).
+2. Find the setting's position inside the settings. On the EG 6000 BIOS, ROM ID `NCA-4210B-NM1 Ver.BG0`, it's `0x1080`. For any other BIOS build, find it with IFRExtractor-RS, as in step 6 of the [programmer route](#programmer-route-patch-the-setting).
 3. Find each copy of the settings in `eg-console.rom`. Run UEFIExtract on the file and look for the NVRAM entries named `Setup`:
     - **StdDefaults copies:** one in each NVRAM store, the main and the spare.
     - **Live copy:** the one Setup reads and saves. Follow the chain of `Setup` entries in the main store to the last one, whose "next" pointer is `0xFFFFFF`.

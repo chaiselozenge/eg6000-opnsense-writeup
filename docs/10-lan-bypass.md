@@ -30,6 +30,8 @@ These commands only read:
 
 ## Read the bypass state
 
+This is a read-only check that the relays are off. It writes nothing to the controller.
+
 Run these three commands as root, one at a time.
 
 1. Load the SMBus drivers:

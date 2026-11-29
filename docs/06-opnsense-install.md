@@ -36,6 +36,8 @@ To check the install, run `opnsense-version`. `sysctl machdep.bootmethod` should
 
 ## Settings worth changing
 
+These are optional, but each one fixes something you'd otherwise notice later.
+
 | Where | Setting | Why |
 |---|---|---|
 | System > Settings > Miscellaneous > Thermal Sensors | **Intel Core** | Loads the `coretemp` driver, so `sysctl dev.cpu.0.temperature` works. Click Save once, even after a config restore. `/boot/loader.conf` won't show a coretemp line, and that's normal. Check with `kldstat \| grep coretemp` after a reboot. |

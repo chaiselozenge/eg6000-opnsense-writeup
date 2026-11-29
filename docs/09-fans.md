@@ -16,6 +16,8 @@ The EG 6000's two fans run at about 3,400–3,500 RPM under the BIOS's Smart Fan
 
 ### WGXepc fan control
 
+This is optional. Use it to try a different fan floor. The change lasts until the next reboot, and to keep it, see [Keep a fan setting after a reboot](#keep-a-fan-setting-after-a-reboot).
+
 `WGXepc -f` works on the EG 6000. WGXepc only recognises the board when its SMBIOS product name is the WatchGuard value. If you swap the name, set the fan speed first, then swap the name back. The EG 6000's own name is `Default string`.
 
 > **`WGXepc -f <value>` writes to the fan controller.** To undo it, run `WGXepc -f 32`, or reboot.
