@@ -20,7 +20,7 @@ Text should appear on the panel with no further setup. The server's configuratio
 
 If `sdeclcd` shows nothing on another Lanner box, try LCDproc's `hd44780` driver with `ConnectionType=lcm162` and `Port=0x378`. It uses the same wiring, but it can't control the backlight.
 
-## Optional: fix the backlight timeout
+## Optional: remove the backlight timeout
 
 This step is optional. The LCD works without it. Skip it if a dark backlight 30 seconds after boot is fine for you.
 
@@ -43,7 +43,7 @@ The fix is a 4-byte patch to the driver. It changes the timeout from `0x1e`, whi
    ```
 3. Reboot, and confirm the backlight stays on after 30 seconds.
 
-The patched file's SHA-256 is `5b00f63d012742b59fbb73b24de89cc25adc6216bb37089e3b6a2a315a1c3212`.
+The patched lcdproc 0.5.9 file's SHA-256 is `5b00f63d012742b59fbb73b24de89cc25adc6216bb37089e3b6a2a315a1c3212`.
 
 **Redo the patch after any lcdproc update.** Run the byte check in step 1 first every time.
 
@@ -54,8 +54,7 @@ This step is optional. It turns the front reset switch into a "light the panel f
 * Each button press restarts LCDd. The panel shows the goodbye and welcome text for a split second, and then the screen cycle starts over from the first screen.
 * You'll only see what's displayed with a backlight for 30 seconds after a button press. Keep the total number of screens `WaitTime` under about 25 seconds. See [Fit the screens into 30 seconds](#fit-the-screens-into-30-seconds).
 
-> **Note:** Skip the always-on patch above if you use this. With the patch, the light never goes out, so there is nothing to wake.
-
+> **Note:** Don't remove the backlight timeout if you use this. With that patch, the light never goes out, so there is nothing to wake.
 
 Prerequisites:
 
@@ -214,7 +213,7 @@ The stock driver lights the panel for 30 seconds after LCDd starts. Its own wake
 
 ### Fit the screens into 30 seconds
 
-LCDd shows each screen for `WaitTime` seconds, set in `/usr/local/etc/LCDd-sdeclcd.conf`. The plugin sets it to 5. The welcome text takes the first few seconds after a press, so about 25 seconds are left for screens.
+LCDd shows each screen for `WaitTime` seconds, set in `/usr/local/etc/LCDd-sdeclcd.conf`. The plugin sets it to 5. The welcome text takes the first couple seconds after a press, so about 25 seconds are left for screens.
 
 - With `WaitTime=5`, that is about 5 screens. My 4 screens, I M U G, fit.
 - `ServerScreen=on`, the plugin's default, adds LCDd's own status screen to the cycle, which takes one of those slots. `ServerScreen=off` frees it.
@@ -240,7 +239,7 @@ Active=false
 Active=false
 ```
 
-To show a network interface under a name of your choice on the I screen, add an `[Iface]` section to the same `/usr/local/etc/lcdproc.conf`. This is the lcdproc client's file, not the LCDd server's `LCDd-sdeclcd.conf`:
+To show a network interface under a name of your choice on the "I" screen, add an `[Iface]` section to the same `/usr/local/etc/lcdproc.conf`. This is the lcdproc client's file, not the LCDd server's `LCDd-sdeclcd.conf`:
 
 ```ini
 [Iface]
