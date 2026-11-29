@@ -170,7 +170,7 @@ This route changes the same setting without a programmer and without taking the 
 
 ### Dump the BIOS
 
-9. Create the dump script:
+1. Create the dump script:
    ```
    edit %USB%\run.cmd
    ```
@@ -181,18 +181,18 @@ This route changes the same setting without a programmer and without taking the 
    echo exit=%errorlevel%
    dir \eg.rom
    ```
-10. On the EG 6000: power off, disconnect any bootable media, plug in the stick, and power on. Wait for the box to power itself off, which will take about 5 minutes. If it doesn't power off after 10 minutes, shutdown the 6000 and check the key log for errors on your PC. 
-11. Back on the PC, check the log. Expect `exit=0`, and `eg.rom` at 6,291,456 bytes:
+2. On the EG 6000: power off, disconnect any bootable media, plug in the stick, and power on. Wait for the box to power itself off, which will take about 5 minutes. If it doesn't power off after 10 minutes, shutdown the 6000 and check the key log for errors on your PC. 
+3. Back on the PC, check the log. Expect `exit=0`, and `eg.rom` at 6,291,456 bytes:
     ```
     findstr /i "exit= eg.rom error" %USB%\peran.txt
     ```
-12. Copy `eg.rom` off the stick to somewhere safe. It's your undo image. It holds your unit's serial numbers, so keep it private.
+4. Copy `eg.rom` off the stick to somewhere safe. It's your undo image. It holds your unit's serial numbers, so keep it private.
 
 ### Patch the dump
 
 AFU saves only the 6 MB BIOS region, not the whole 16 MB chip. To convert a chip offset from the [EG 6000 details](#eg-6000-details) to an offset in `eg.rom`, subtract `0xA00000`.
 
-13. Find the **Console Redirection** byte as in steps 6 and 7 of the programmer route. Patch it from `00` to `01` in the live Setup entry and in both StdDefaults copies, and leave everything else alone. On the EG 6000 BIOS, these were the offsets in `eg.rom`:
+1. Find the **Console Redirection** byte as in steps 6 and 7 of the programmer route. Patch it from `00` to `01` in the live Setup entry and in both StdDefaults copies, and leave everything else alone. On the EG 6000 BIOS, these were the offsets in `eg.rom`:
 
     | Offset in `eg.rom` | Entry |
     |---|---|
@@ -204,7 +204,7 @@ AFU saves only the 6 MB BIOS region, not the whole 16 MB chip. To convert a chip
     > **Warning:** Don't copy the live Setup offset from this table or from the programmer route's table. Each unit has its own history of saved settings, so the live entry sits somewhere different on every box. On my units, the StdDefaults offsets matched, and the live entry didn't.
 
     On both of my units, the main store was the active one. Its NVRAM file's state byte, at `eg.rom` offset `0x8F`, read `F0`. The spare store's read `E0`, which marks it as old.
-14. Save the patched copy as `eg-console.rom` in the same folder as `eg.rom`, and copy it to the root of the stick. Then compare the two files to confirm that only the bytes you meant to change differ. Run this from the folder that holds both files:
+2. Save the patched copy as `eg-console.rom` in the same folder as `eg.rom`, and copy it to the root of the stick. Then compare the two files to confirm that only the bytes you meant to change differ. Run this from the folder that holds both files:
     ```
     fc /b eg.rom eg-console.rom
     ```
@@ -213,7 +213,7 @@ AFU saves only the 6 MB BIOS region, not the whole 16 MB chip. To convert a chip
 
 > **Warning:** The next boot writes the BIOS settings area. `/D` only checks the file. `/N` on its own writes just the NVRAM area, where the settings live, and leaves the main BIOS alone. To undo, write `eg.rom` back the same way.
 
-15. Replace the stick's script:
+1. Replace the stick's script:
     ```
     edit %USB%\run.cmd
     ```
@@ -231,13 +231,13 @@ AFU saves only the 6 MB BIOS region, not the whole 16 MB chip. To convert a chip
     ```
     type %USB%\run.cmd
     ```
-16. On the EG 6000 with no bootable media: boot from the stick and wait for it to power itself off. If it's still on after 10 minutes, AFU is probably waiting at a prompt, which comes before any write. Then power it off and read `peran.txt`.
-17. Back on the PC, check the log. Expect `verify=0` and `exit=0`:
+2. On the EG 6000 with no bootable media: boot from the stick and wait for it to power itself off. If it's still on after 10 minutes, AFU is probably waiting at a prompt, which comes before any write. Then power it off and read `peran.txt`.
+3. Back on the PC, check the log. Expect `verify=0` and `exit=0`:
     ```
     findstr /i "verify= exit= error fail" %USB%\peran.txt
     ```
     The line `ROM File Capsule Header checking ... Fail` is expected, because a plain dump has no signed capsule header. On my unit it didn't stop the write, and every other check passed.
-18. Connect to the PMS port at 115200 8N1, and power on. POST should appear. To enter Setup, press Del or Esc, then Tab. Don't press F3 or choose Restore Defaults unless you really want to reflash again.
+4. Connect to the PMS port at 115200 8N1, and power on. POST should appear. To enter Setup, press Del or Esc, then Tab. Don't press F3 or choose Restore Defaults unless you really want to reflash again.
 
 ## EG 6000 details
 
