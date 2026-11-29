@@ -193,6 +193,8 @@ This route changes the same setting without a programmer and without taking the 
 
 The goal is to change one byte, the **Console Redirection** setting, from `00` to `01` in every copy of the BIOS settings that the dump holds. The dump holds 3 or 4 copies. Everything else stays as it is.
 
+Steps 2 to 4, finding the setting and its copies, are the fiddly part. A tool like Claude managed this task nicely.
+
 1. Make a working copy. Copy `eg.rom` to `eg-console.rom` in the same folder, and make every change in `eg-console.rom` only. `eg.rom` stays untouched as your undo image.
 2. Find the setting's position inside the settings. On the EG 6000 BIOS, ROM ID `NCA-4210B-NM1 Ver.BG0`, it's `0x1080`. For any other BIOS build, find it with IFRExtractor-RS, as in step 6 of the [programmer route](#procedure).
 3. Find each copy of the settings in `eg-console.rom`. Run UEFIExtract on the file and look for the NVRAM entries named `Setup`:
