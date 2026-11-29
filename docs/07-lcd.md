@@ -54,8 +54,6 @@ This step is optional. It turns the front reset switch into a "light the panel f
 * Each button press restarts LCDd. The panel shows the goodbye and welcome text for a split second, and then the screen cycle starts over from the first screen.
 * You'll only see what's displayed with a backlight for 30 seconds after a button press. Keep the total number of screens `WaitTime` under about 25 seconds. See [Fit the screens into 30 seconds](#fit-the-screens-into-30-seconds).
 
-> **Note:** Don't remove the backlight timeout if you use this. With that patch, the light never goes out, so there is nothing to wake.
-
 Prerequisites:
 
 - The reset jumper on software reset. That is J6 on 2-3 on the EG 6000, which is the default, and J3 on 2-3 on the AG 5900. See [section 2](02-jumpers-and-headers.md) and [section 12](12-ag5900.md#reset-switch).
