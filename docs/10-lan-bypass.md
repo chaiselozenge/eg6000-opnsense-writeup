@@ -70,9 +70,22 @@ The relays never connect ports, whether the box is off, booting or running. I di
 
 The AG 5900 gave exactly the same replies, so bypass is off on all its pairs too.
 
-## Map the pairs to ports
+## AG 5900 pair map
 
-I mapped the pairs on the AG 5900, not on the EG 6000, because it needs a write to the controller. It only writes the Run-Time bypass setting, command `0x12`, which is the same write Lanner's own example uses. It never sends the save command `0x0B`, and the script sets `0x12` back to 0 when it ends, even on Ctrl+C.
+| Pair | Mask | Ports |
+|---|---|---|
+| 1 | `0x01` | WAN + ETH1, `igb0` + `igb1` |
+| 2 | `0x02` | ETH2 + ETH3, `igb2` + `igb3` |
+| 3 | `0x04` | ETH4 + ETH5, `igb4` + `igb5` |
+| 4 | `0x08` | None. The write doesn't stick: `0x08` reads back as `0x00`, and `0x0f` as `0x07`. |
+
+The controller reports 4 pairs, but only 3 can be set, so the board likely has no relay for pair 4. I saw each pair disconnect its two ports. With pair 3 engaged, a PC on ETH4 reached my home router through a switch on ETH5, so traffic passes straight through the relays. I haven't mapped the EG 6000. It has the same controller and might use the same layout, but its ports are numbered differently.
+
+## How to map the pairs to ports
+
+You don't need this to use the box. It's how the [AG 5900 pair map](#ag-5900-pair-map) above was found, and you can use it to map another unit, such as an EG 6000.
+
+I mapped the pairs on the AG 5900, not on the EG 6000, because mapping needs a write to the controller. The script below only writes the Run-Time bypass setting, command `0x12`, which is the same write Lanner's own example uses. It never sends the save command `0x0B`, and the script sets `0x12` back to 0 when it ends, even on Ctrl+C.
 
 > **Use one Ethernet cable only, and not the WAN.** An engaged pair joins its two ports, so two cables to the same switch make a loop, and a WAN cable paired with a LAN cable joins your ISP straight to that LAN device. Run the test from the serial console, not over SSH.
 
@@ -119,14 +132,3 @@ I mapped the pairs on the AG 5900, not on the EG 6000, because it needs a write 
    ```
 
    Expect `0x0090`, `0x0091` and `0x0092`.
-
-## AG 5900 pair map
-
-| Pair | Mask | Ports |
-|---|---|---|
-| 1 | `0x01` | WAN + ETH1, `igb0` + `igb1` |
-| 2 | `0x02` | ETH2 + ETH3, `igb2` + `igb3` |
-| 3 | `0x04` | ETH4 + ETH5, `igb4` + `igb5` |
-| 4 | `0x08` | None. The write doesn't stick: `0x08` reads back as `0x00`, and `0x0f` as `0x07`. |
-
-The controller reports 4 pairs, but only 3 can be set, so the board likely has no relay for pair 4. I saw each pair disconnect its two ports. With pair 3 engaged, a PC on ETH4 reached my home router through a switch on ETH5, so traffic passes straight through the relays. I haven't mapped the EG 6000. It has the same controller and might use the same layout, but its ports are numbered differently.
