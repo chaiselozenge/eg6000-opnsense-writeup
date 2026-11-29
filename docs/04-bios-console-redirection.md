@@ -100,7 +100,7 @@ This route changes the same setting without a programmer and without taking the 
 - **AMI's AFU for Windows, version 5.x:** I used `AFUWINx64.exe` 5.17.01.0160 with its driver `amigendrv64.sys`, from AMI's `Aptio_V_AMI_Firmware_Update_Utility.zip`, in the `afu\afuwin\64\AfuWin64.zip` archive inside it. Older AFU builds fail on this BIOS. See [What didn't work](#what-didnt-work).
 - **A USB stick of 1 to 32 GB** that you're willing to erase. Several of my sticks silently corrupted large files, so the steps below add a check for the copy.
 - **No bootable disk in the box while the stick runs.** Take any bootable media out for both boots. The EG 6000 tries SATA and mSATA before USB, and you can't pick a boot device without console redirection.
-- **Analysis tools** to find the setting in the dump: [UEFIExtract](https://github.com/LongSoft/UEFITool), as in the programmer route. For a BIOS build other than the EG 6000's, also [IFRExtractor-RS](https://github.com/LongSoft/IFRExtractor-RS).
+- **Analysis tools** to find the setting in the dump: [UEFIExtract](https://github.com/LongSoft/UEFITool), as in the programmer route. Also [IFRExtractor-RS](https://github.com/LongSoft/IFRExtractor-RS).
 - **A hex editor** to change bytes in the dump, such as [HxD](https://mh-nexus.de/en/hxd/).
 
 ### Build the stick
