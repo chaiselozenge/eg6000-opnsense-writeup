@@ -44,7 +44,7 @@ The WatchGuard Firebox fans use the same wiring, on pins 1, 2, 3 and 5.
 |---|---|---|---|---|---|---|---|---|
 | Signal | RTS | DTR | TxD | GND | GND | RxD | DSR | CTS |
 
-The PMS port is wired to COM1. Nomadix used it to link to a hotel's property management system (PMS), and it isn't a console out of the box:
+The PMS port is wired to COM1. Nomadix used it to link to a hotel's property management system (PMS), and it isn't a serial console out of the box:
 
 | Stage | What the PMS port shows |
 |---|---|
@@ -53,8 +53,6 @@ The PMS port is wired to COM1. Nomadix used it to link to a hotel's property man
 | After the BIOS patch in [section 4](04-bios-console-redirection.md) | POST and BIOS Setup as well |
 
 Connect at 115200 8N1. The pinout matches the common Cisco RJ45 console layout, so a standard RJ45 console cable should work.
-
-Nomadix's own OS used a USB-to-serial dongle on the upper front USB port at 9600 baud. That port works only after the OS starts, and never shows POST.
 
 ## J18: internal COM2, 2x5 header
 
@@ -66,7 +64,7 @@ The manual lists only 8 signals. Their order matches the common DTK pinout, so p
 
 ## VGA1: 2x6 header, pin 8 removed as the key
 
-I didn't test this header, and once the BIOS is on the serial console you don't need it. The board reportedly has no onboard video without Lanner's optional OPMA card, which adds IPMI remote management and VGA.
+I didn't test this header, and once the BIOS is on the serial console you don't need it. The board reportedly has no onboard video without Lanner's optional OPMA card, which claims to add IPMI remote management and VGA.
 
 ## Front panel
 
@@ -75,5 +73,5 @@ I didn't test this header, and once the BIOS is on the serial console you don't 
 | Top LED | Power |
 | Middle LED | System status. I use it as a WAN light. See [section 8](08-status-led.md). |
 | Bottom LED | Disk activity |
-| Reset pinhole | With J6 on 2-3, the default, the switch is a plain input on chipset pad GPP_G10, active low. Software has to read it, and OPNsense doesn't, so a press does nothing. Nomadix's I/O guide says a short press restarts the box and a 10-second hold resets the admin login. It didn't show up on the LCD's parallel port, the NCT6776 Super I/O chip, or as an ACPI interrupt. I use the switch to wake the LCD backlight. See [section 7](07-lcd.md#optional-wake-the-backlight-with-the-reset-switch). |
-| Rear power switch | Shows up on the NCT6776 Super I/O, logical device 0A. Register E3 bit 2 pulses, and register E6 bit 4 latches. |
+| Reset pinhole | With J6 on 2-3, the default, the switch is a plain input. Software has to read it, and OPNsense doesn't, so pressing it does nothing. With some code, I use the switch to wake the LCD backlight. See [section 7](07-lcd.md#optional-wake-the-backlight-with-the-reset-switch). |
+| Rear power switch | Performs a proper shutdown of OPNsense |
