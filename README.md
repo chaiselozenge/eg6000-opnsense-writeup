@@ -2,7 +2,7 @@
 
 The Nomadix EG 6000 is a hospitality gateway that's available on the used market. Inside is a version of the Lanner NCB-4210 board, which is the same general OEM platform used by the WatchGuard Firebox M370, M470, and M570. With an upgrade to a Xeon CPU, added ECC RAM, and a 10 GbE card, the EG 6000 makes a very capable OPNsense box.
 
-This work owes a lot to the [pfSense on Watchguard M370](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370) thread on the Netgate forum. The M570's custom BIOS came from there, and so did many of the ideas for what this platform can take as expansion.
+This work owes a lot to the [pfSense on Watchguard M370](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370) thread on the Netgate forum. The M570's custom BIOS came from there, as did some of the ideas for what this platform can take as expansion.
 
 This repository records the whole build: the hardware inside, the jumpers that matter, how to get the BIOS onto the serial console, and how to get the LCD, the status LED and the fans working under OPNsense.
 
@@ -30,32 +30,30 @@ The Nomadix AG 5900 is the budget choice if a 1 Gb/s internet connection is enou
 
 ## First jobs on a used box
 
-> **Warning:** Unplug the power cord before you open the case.
-
 You'll need a Phillips screwdriver, a CR2032 coin cell, compressed air or a soft brush, thermal paste, and isopropyl alcohol with a lint-free cloth.
 
-1. **Check the fans for noise and dust.** Clean them, and replace any that rattle or grind. See [section 9](docs/09-fans.md#used-units-clean-the-fans-and-check-for-noisy-ones).
+1. **Check the fans for noise and dust.** Clean them, and replace any that whine. See [section 9](docs/09-fans.md#used-units-clean-the-fans-and-check-for-noisy-ones).
 2. **Replace the motherboard battery.** All of these boxes use a CR2032 coin cell. On the Nomadix boards it stands vertically in its holder. On the WatchGuard M370, M470 and M570 it lies flat.
-3. **Replace the CPU thermal paste.** On a box this old, the stock paste has likely dried to the consistency of old bubblegum. Remove the heatsink, clean both surfaces with isopropyl alcohol, and apply fresh paste.
+3. **Replace the CPU thermal paste.** On a box this old, the stock paste has likely dried to the consistency of old bubblegum. Remove the heatsink, clean both surfaces with isopropyl alcohol, and apply some paste.
 
 ## Final build
 
 | Part | What's fitted |
 |---|---|
 | Board | Lanner NCB-4210, a Nomadix OEM version of the Lanner NCA-4210 with an Intel C236 chipset |
-| BIOS | AMI Aptio V 5.12, build `FNCA4210B0NM16V111` dated 02/20/2019, booting in legacy mode |
-| CPU | Intel Xeon E3-1240 v5, 4 cores and 8 threads, turbo enabled. It replaces the stock i3-7101E. |
+| BIOS | AMI Aptio V 5.12, build `FNCA4210B0NM16V111` dated 02/20/2019 |
+| CPU | Intel Xeon E3-1240 v5, 4 cores and 8 threads, turbo enabled. |
 | RAM | 2 × 4 GB DDR4 ECC UDIMM, Transcend TS512MLH72V1H, dual channel at 2133 MT/s, ECC active |
 | Boot disk | 256 GB mSATA |
-| Add-in NIC | Intel X550-T2 connected to the motherboard slot using a 20 cm PCIe extension cable |
-| Console | The front RJ45 port labeled "PMS", wired to COM1. Under OPNsense it carries the serial console at 115200 8N1. If you perform a BIOS patch, it'll display POST and BIOS Setup. |
-| Extras | Front LCD driven by LCDproc, and the middle LED used as a WAN up/down light |
+| Add-in NIC | Intel X550-T2 in the back expansion slot using a 20 cm PCIe extension cable |
+| Console | The front RJ45 port labeled "PMS", wired to COM1. Under OPNsense it carries the serial console at 115200 8N1. If you perform a BIOS patch, it'll display POST and BIOS Setup.|
+| Extras | Front LCD driven by LCDproc, the middle LED used as a WAN up/down light, using the reset switch for other tasks, checking the bypass relay status |
 
 ## Contents
 
-1. [Hardware](docs/01-hardware.md): the unit, CPU and RAM tests, heat results
+1. [Hardware](docs/01-hardware.md): the unit, CPU and RAM tests, and some heat results
 2. [Jumpers and headers](docs/02-jumpers-and-headers.md): includes the undocumented J2 lane-split jumper and where the reset pinhole is wired
-3. [PCIe slots and NIC numbering](docs/03-pcie-and-nics.md): includes the tested front module
+3. [PCIe slots and NIC numbering](docs/03-pcie-and-nics.md): includes the tested front modules
 4. [BIOS console redirection](docs/04-bios-console-redirection.md): patching the BIOS settings with a Raspberry Pi Pico, or with AMI's flash tool from a Windows PE stick
 5. [BIOS settings](docs/05-bios-settings.md): what Setup offers, and what I chose
 6. [Installing OPNsense](docs/06-opnsense-install.md): serial install, first boot, rebuilding from a backup
@@ -72,7 +70,7 @@ You'll need a Phillips screwdriver, a CR2032 coin cell, compressed air or a soft
 
 - **Text and images:** [CC BY 4.0](LICENSE). You're welcome to reuse and adapt them, with credit to this repository.
 - **Code:** the small helper programs and scripts the pages use, such as the reset switch readers, are in [eg6000-opnsense](https://github.com/chaiselozenge/eg6000-opnsense) under the BSD 2-Clause license.
-- **Not included:** Lanner and Nomadix manuals or BIOS images. They aren't mine to redistribute, so the pages link to them instead.
+- **Not included:** Lanner and Nomadix manuals or BIOS images. They aren't mine to redistribute, so the pages link to them when available.
 
 Thanks to the people behind these projects:
 
@@ -81,7 +79,7 @@ Thanks to the people behind these projects:
 | [pfSense on Watchguard M370](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370), Netgate forum | The starting point: the M570's custom BIOS, expansion options, and years of shared findings on this platform |
 | [WGXepc](https://github.com/stephenw10/WGXepc) | The status LED and fan control |
 | [LCDproc](https://github.com/lcdproc/lcdproc) | The front LCD |
-| [pico-serprog](https://github.com/stacksmashing/pico-serprog) | Turning a Raspberry Pi Pico into a flash programmer |
+| [pico-serprog](https://github.com/stacksmashing/pico-serprog) | Using a Raspberry Pi Pico as a flash programmer |
 | [flashrom](https://www.flashrom.org/) | Reading and writing the BIOS and NIC flash chips |
 | [UEFITool](https://github.com/LongSoft/UEFITool) | Finding the Setup settings in the BIOS image |
 | [IFRExtractor-RS](https://github.com/LongSoft/IFRExtractor-RS) | Mapping Setup options to their offsets |
