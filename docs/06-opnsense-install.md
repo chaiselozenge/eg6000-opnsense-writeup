@@ -27,15 +27,6 @@ This section covers only what's specific to the EG 6000. For the general procedu
 
 To check the install, run `opnsense-version`. `sysctl machdep.bootmethod` should return `BIOS`, which confirms a legacy boot.
 
-### On a WatchGuard Firebox
-
-The M370 and M570 show POST and Setup on their console port without a BIOS patch, so USB boot is a Setup change. I checked these menus on my M370.
-
-1. Connect your console cable to the port marked with the IOIOI symbol.
-2. Press **Del** or **Esc** during POST. Setup asks for a password, which is published in the [pfSense on Watchguard M370](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370/138) thread.
-3. On the **Boot** page, set **Enable USB Boot** to Enabled. It's Disabled on my M370, and a USB key won't boot until you change it. **Boot Override** on the **Save & Exit** page works too.
-4. Install as in steps 3 and 4 above.
-
 ## First boot
 
 1. Assign interfaces from the console with option 1. I use `igb0` for WAN and `igb1` for LAN. If you plan to fit a front module whose ports use the `igb` driver, such as the i350-based ISM802A, fit it before this step. Its ports take `igb0` onward and push the onboard ports up. A module that uses a different driver, such as the 10 GbE SFP+ IXM407A on `ixl`, doesn't change the `igb` numbering. See [section 3](03-pcie-and-nics.md).
