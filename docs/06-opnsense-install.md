@@ -22,29 +22,21 @@ This section covers only what's specific to the EG 6000. For the general procedu
    - With BIOS access, use **Boot Override** on the Save & Exit page in Setup.
    - Without BIOS access, the boot order is SATA, then mSATA, then USB. The box boots from any bootable disk before the USB key, so either remove the other disks, or wipe the target disk on another computer first. I wiped the disk on a PC and formatted it with no boot partition, then fitted it. The installer partitions the disk itself.
 3. Log in as `installer`, and install to the target disk.
-   The installer offers UFS or ZFS. In [the Netgate M370 thread](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370/25), a user's UFS install needed several reboots to recover after a power cut, and they reinstalled on ZFS. **TODO:** try a ZFS install on these boxes.
+   The installer offers UFS or ZFS. **TODO:** try a ZFS install on the 6000.
 4. Remove the USB key and reboot.
 
 To check the install, run `opnsense-version`. `sysctl machdep.bootmethod` should return `BIOS`, which confirms a legacy boot.
 
-### On a WatchGuard Firebox
-
-The M370 and M570 show POST and Setup on their console port without a BIOS patch, so USB boot is a Setup change. I checked these menus on my M370.
-
-1. Connect your console cable to the port marked with the IOIOI symbol.
-2. Press **Del** or **Esc** during POST. Setup asks for a password, which is published in the [pfSense on Watchguard M370](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370/138) thread.
-3. On the **Boot** page, set **Enable USB Boot** to Enabled. It's Disabled on my M370, and a USB key won't boot until you change it. **Boot Override** on the **Save & Exit** page works too.
-4. Install as in steps 3 and 4 above.
-
 ## First boot
 
-1. Assign interfaces from the console with option 1. I use `igb0` for WAN and `igb1` for LAN. If you plan to fit a front module whose ports use the `igb` driver, such as the i350-based ISM802A, fit it before this step. Its ports take `igb0` onward and push the onboard ports up. A module that uses a different driver, such as the 10 GbE SFP+ IXM407A on `ixl`, doesn't change the `igb` numbering. See [section 3](03-pcie-and-nics.md).
+1. Assign interfaces from the console with option 1. I use `igb0` for WAN. If you plan to fit a front module whose ports use the `igb` driver, such as the i350-based ISM802A, fit it before this step. See [section 3](03-pcie-and-nics.md).
 2. Set the LAN address with option 2. A fresh install uses 192.168.1.1. The official [Initial Installation & Configuration](https://docs.opnsense.org/manual/install.html) guide covers the console menu, interface assignment and the setup wizard in detail.
 3. Update to the latest version under **System > Firmware > Updates**, or from the console with option 12.
 
-> **Note:** A full OPNsense reboot takes about 90 seconds, from link down to link up. I measured this with AdGuard Home, Suricata, NUT and the other plugins in my build loaded.
 
 ## Settings worth changing
+
+These are optional, but each one fixes something you'd otherwise notice later.
 
 | Where | Setting | Why |
 |---|---|---|
@@ -65,3 +57,5 @@ With OPNsense running, these pages get the rest of the box working:
 | [Fans](09-fans.md) | Explains the stock fan behavior and the two free fan positions | Nothing for the EG 6000 |
 | [LAN bypass relays](10-lan-bypass.md) | Confirms the onboard bypass relays are off | Base-system commands only, read-only |
 | [Intel X550-T2](11-x550.md) | Adds two 10 GbE ports in the vertical slot | A PCIe extension cable |
+
+> **Note:** A full OPNsense reboot takes about 90 seconds, from link down to link up. I measured this with AdGuard Home, Suricata, NUT and the other plugins in my build loaded.

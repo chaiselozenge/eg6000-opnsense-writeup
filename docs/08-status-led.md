@@ -23,7 +23,9 @@ The NCT6776 has its own LED blink logic, but it doesn't blink this LED. I tested
 
 WGXepc already controls this LED on the WatchGuard M370, M470 and M570, which use the same Lanner board. WGXepc recognises those Fireboxes when `smbios.system.product` is `NCB-4210WG`, so on the EG 6000 it refuses to run.
 
-## Run WGXepc on the EG 6000
+## How to run WGXepc on the EG 6000
+
+This is how to set the LED by hand, and it's what the boot script below does for you. To have the LED follow the WAN, skip to [Show the WAN state at boot](#show-the-wan-state-at-boot).
 
 Set the SMBIOS product name to the WatchGuard value, run WGXepc, then put the original name back. The change lasts only until the next reboot. On the EG 6000, the original name is literally `Default string`, because Nomadix never filled it in. `dmidecode -s system-product-name` shows it, since `dmidecode` reads the BIOS tables directly and the swap doesn't affect it.
 
@@ -34,7 +36,10 @@ kenv smbios.system.product=NCB-4210WG
 kenv smbios.system.product="$ORIG"
 ```
 
-## Run it at boot
+## Show the WAN state at boot
+
+This is the task that makes the LED a WAN indicator.
+
 
 `/root/wanled.sh` checks the WAN gateway status with `configctl` every 15 seconds. While the gateway is Online, it sets the LED to solid green. Otherwise it blinks the LED red at 1 Hz until the next check. That's amber on the EG 6000 and the AG 5900. On a WatchGuard Firebox and on the AG 5900 it runs WGXepc directly. On the EG 6000 it wraps each WGXepc call in the SMBIOS name swap above. It decides by the chipset: the swap runs only on a C236 board whose product name isn't already `NCB-4210WG`. The AG 5900 must not get the swap, because WGXepc would then send it the M370's LED values instead of the M400/M500 ones. Change `GW` if your gateway has another name.
 
