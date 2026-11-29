@@ -89,7 +89,13 @@ You don't need this to use the box. It's how the [AG 5900 pair map](#ag-5900-pai
 
 I mapped the pairs on the AG 5900, not on the EG 6000, because mapping needs a write to the controller and the 5900 is great for testing. The script below only writes the Run-Time bypass setting, command `0x12`, which is the same write Lanner's own example uses. It never sends the save command `0x0B`, and the script sets `0x12` back to 0 when it ends, even on Ctrl+C.
 
-> **Use one Ethernet cable only, and not the WAN.** An engaged pair joins its two ports, so two cables to the same switch make a loop, and a WAN cable paired with a LAN cable joins your ISP straight to that LAN device. Run the test from the serial console, not over SSH.
+> **Warning:** Plug in only one Ethernet cable, never the WAN cable, and run the test from the serial console.
+>
+> An engaged pair wires its two ports straight together and cuts them off from the box:
+>
+> - Two cables to the same switch make a network loop.
+> - The WAN cable and a LAN cable connect your ISP directly to that LAN device, past the firewall.
+> - An SSH session drops as soon as its port's pair engages.
 
 1. Start `sh`, because root's csh can't take this here-document:
 
