@@ -8,7 +8,7 @@ There are two ways to change the setting:
 
 | Route | What it needs | Tested on |
 |---|---|---|
-| [External programmer](#procedure) | A Raspberry Pi Pico, a test clip, and access to the chip under the motherboard or using the `SPIROM1` header. A bad write can always be undone. | The AG 5900 and a EG 6000 |
+| [External programmer](#procedure) | A Raspberry Pi Pico, a test clip, and access to the chip under the motherboard or using the `SPIROM1` header. A bad write can always be undone. | The AG 5900 and an EG 6000 |
 | [AMI's flash tool from Windows PE](#alternative-amis-flash-tool-from-windows-pe) | A Windows PC and a USB stick. The board stays in the chassis. Without a programmer, a bad write might not be recoverable. | EG 6000 |
 
 I recommend the programmer route as it's cheap insurance to a full recovery.
@@ -22,7 +22,7 @@ I recommend the programmer route as it's cheap insurance to a full recovery.
   - A SOIC-8 test clip with a DIP-8 adapter board.
   - 6 female-to-female Dupont jumper wires.
 - **Pico firmware:** [pico-serprog](https://github.com/stacksmashing/pico-serprog). I built commit `7f4c4b7` from source, because the project publishes no release binary.
-- **A host computer for flashrom.** I used a another OPNsense box running FreeBSD 15.1 with flashrom 1.6.0.
+- **A host computer for flashrom.** I used another OPNsense box running FreeBSD 15.1 with flashrom 1.6.0.
 - **Analysis tools:** [UEFIExtract](https://github.com/LongSoft/UEFITool) and [IFRExtractor-RS](https://github.com/LongSoft/IFRExtractor-RS), both built from source.
 
 ## What didn't work
@@ -90,7 +90,7 @@ To undo the patch, write the original dump back in the same way.
 
 This route changes the same setting without a programmer and without taking the board out. A Windows PE USB stick boots the box, runs AMI's AFU tool from a script, and powers off. There's no display during any of this, so the stick writes a log that you read on the PC afterwards. The first boot saves a copy of the BIOS. You patch the copy on the PC, and a second boot writes back only the settings area. Use at your own risk. There's no warranty support here. Buy the programmer and cables, stick them in a drawer, and then try this option. 
 
-> **Warning:** I tested this route on one unit, a EG 6000 that was bone stock, with console access locked. Without a programmer, a write that goes wrong might leave the board unable to start. Keep the programmer route in mind as your recovery plan before you start.
+> **Warning:** I tested this route on one unit, an EG 6000 that was bone stock, with console access locked. Without a programmer, a write that goes wrong might leave the board unable to start. Keep the programmer route in mind as your recovery plan before you start.
 
 > **Warning:** Only ever write back your own unit's patched dump. Never use AFU's `/X` option, which skips the ROM ID check, and never use another unit's dump or another vendor's BIOS file. That includes the modded WatchGuard BIOS and its USB BIOS flasher from the [pfSense on Watchguard M370](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370) thread. They're built for the WatchGuard boards, not the Nomadix ones.
 
@@ -98,9 +98,10 @@ This route changes the same setting without a programmer and without taking the 
 
 - **A Windows PC** with the Windows ADK and its Windows PE add-on installed. Run every PC step in the **Deployment and Imaging Tools Environment** window, opened with **Run as administrator**. The `edit` command used below comes with recent Windows builds. A tool like Claude managed this task nicely.
 - **AMI's AFU for Windows, version 5.x:** I used `AFUWINx64.exe` 5.17.01.0160 with its driver `amigendrv64.sys`, from AMI's `Aptio_V_AMI_Firmware_Update_Utility.zip`, in the `afu\afuwin\64\AfuWin64.zip` archive inside it. Older AFU builds fail on this BIOS. See [What didn't work](#what-didnt-work).
-- **A USB stick of 1 to 32 GB** that you're willing to erase. Several of my sticks silently corrupted large files, so the steps below adds a check for the copy.
+- **A USB stick of 1 to 32 GB** that you're willing to erase. Several of my sticks silently corrupted large files, so the steps below add a check for the copy.
 - **No bootable disk in the box while the stick runs.** Take any bootable media out for both boots. The EG 6000 tries SATA and mSATA before USB, and you can't pick a boot device without console redirection.
-- **Analysis tools** to find the setting in the dump: [UEFIExtract](https://github.com/LongSoft/UEFITool), as in the programmer route.
+- **Analysis tools** to find the setting in the dump: [UEFIExtract](https://github.com/LongSoft/UEFITool), as in the programmer route. For a BIOS build other than the EG 6000's, also [IFRExtractor-RS](https://github.com/LongSoft/IFRExtractor-RS).
+- **A hex editor** to change bytes in the dump, such as [HxD](https://mh-nexus.de/en/hxd/).
 
 ### Build the stick
 
@@ -181,7 +182,7 @@ This route changes the same setting without a programmer and without taking the 
    echo exit=%errorlevel%
    dir \eg.rom
    ```
-2. On the EG 6000: power off, disconnect any bootable media, plug in the stick, and power on. Wait for the box to power itself off, which will take about 5 minutes. If it doesn't power off after 10 minutes, shutdown the 6000 and check the key log for errors on your PC. 
+2. On the EG 6000: power off, disconnect any bootable media, plug in the stick, and power on. Wait for the box to power itself off, which will take about 5 minutes. If it doesn't power off after 10 minutes, shut down the 6000 and check the key log for errors on your PC. 
 3. Back on the PC, check the log. Expect `exit=0`, and `eg.rom` at 6,291,456 bytes:
     ```
     findstr /i "exit= eg.rom error" %USB%\peran.txt
@@ -190,24 +191,37 @@ This route changes the same setting without a programmer and without taking the 
 
 ### Patch the dump
 
-AFU saves only the 6 MB BIOS region, not the whole 16 MB chip. To convert a chip offset from the [EG 6000 details](#eg-6000-details) to an offset in `eg.rom`, subtract `0xA00000`.
+The goal is to change one byte, the **Console Redirection** setting, from `00` to `01` in every copy of the BIOS settings that the dump holds. The dump holds 3 or 4 copies. Everything else stays as it is.
 
-1. Find the **Console Redirection** byte as in steps 6 and 7 of the programmer route. Patch it from `00` to `01` in the live Setup entry and in both StdDefaults copies, and leave everything else alone. On the EG 6000 BIOS, these were the offsets in `eg.rom`:
-
-    | Offset in `eg.rom` | Entry |
-    |---|---|
-    | `0x1138` | Main store, StdDefaults Setup |
-    | `0x14A50` | Main store, live Setup, at the end of an 11-entry chain |
-    | `0x21138` | Spare store, StdDefaults Setup |
-    | `0x3FC9E` | Spare store, Setup. It was already `01`. |
-
-    > **Warning:** Don't copy the live Setup offset from this table or from the programmer route's table. Each unit has its own history of saved settings, so the live entry sits somewhere different on every box. On my units, the StdDefaults offsets matched, and the live entry didn't.
-
-    On both of my units, the main store was the active one. Its NVRAM file's state byte, at `eg.rom` offset `0x8F`, read `F0`. The spare store's read `E0`, which marks it as old.
-2. Save the patched copy as `eg-console.rom` in the same folder as `eg.rom`, and copy it to the root of the stick. Then compare the two files to confirm that only the bytes you meant to change differ. Run this from the folder that holds both files:
+1. Make a working copy. Copy `eg.rom` to `eg-console.rom` in the same folder, and make every change in `eg-console.rom` only. `eg.rom` stays untouched as your undo image.
+2. Find the setting's position inside the settings. On the EG 6000 BIOS, ROM ID `NCA-4210B-NM1 Ver.BG0`, it's `0x1080`. For any other BIOS build, find it with IFRExtractor-RS, as in step 6 of the [programmer route](#procedure).
+3. Find each copy of the settings in `eg-console.rom`. Run UEFIExtract on the file and look for the NVRAM entries named `Setup`:
+    - **StdDefaults copies:** one in each NVRAM store, the main and the spare.
+    - **Live copy:** the one Setup reads and saves. Follow the chain of `Setup` entries in the main store to the last one, whose "next" pointer is `0xFFFFFF`.
+4. Open `eg-console.rom` in the hex editor. For each copy, go to the start of that entry's data plus `0x1080`. The byte there should read `00`. Change it to `01`. If it already reads `01`, leave it.
+5. Save the file.
+6. Confirm that only the bytes you meant to change differ. Run this from the folder that holds both files:
     ```
     fc /b eg.rom eg-console.rom
     ```
+    Expect one line per byte you changed, each showing its offset, then `00 01`. Any other line means a stray edit. Start again from step 1.
+7. Copy `eg-console.rom` to the root of the stick.
+
+For reference, these were the offsets in `eg.rom` on the EG 6000 tested:
+
+| Offset in `eg.rom` | Entry | Changed |
+|---|---|---|
+| `0x1138` | Main store, StdDefaults Setup | Yes |
+| `0x14A50` | Main store, live Setup, at the end of an 11-entry chain | Yes |
+| `0x21138` | Spare store, StdDefaults Setup | Yes |
+| `0x3FC9E` | Spare store, Setup | No, it already read `01` |
+
+> **Warning:** Find your own live Setup offset. Don't copy it from this table or from the programmer route's table. Each unit has its own history of saved settings, so the live entry sits somewhere different on every box. On the units tested, the StdDefaults offsets matched and the live entry didn't.
+
+> **Note:** The rest of this section is background, and you don't need it to patch the dump.
+>
+> - AFU saves only the 6 MB BIOS region, not the whole 16 MB chip. To turn a chip offset from [EG 6000 details](#eg-6000-details) into an offset in `eg.rom`, subtract `0xA00000`.
+> - On both units tested, the main store was the active one. Its NVRAM file's state byte, at `eg.rom` offset `0x8F`, read `F0`. The spare store's read `E0`, which marks it as old.
 
 ### Write the patched settings
 
@@ -243,7 +257,7 @@ AFU saves only the 6 MB BIOS region, not the whole 16 MB chip. To convert a chip
 
 **Flash chip:** Winbond W25Q128JVSQ, 16 MB, 3.3 V, 208-mil SOIC-8. It's chip **U12, on the underside of the board**, on the chipset side near R321, R325 and C259. An orange paint dot and a silkscreen triangle mark pin 1.
 
-The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming port. I haven't tested it on the EG 6000. The same header worked onn the M370, see [section 14](14-m370.md#back-up-the-bios-through-the-spirom1-header), so it likely works here too.
+The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming port. I haven't tested it on the EG 6000. The same header worked on the M370, see [section 14](14-m370.md#back-up-the-bios-through-the-spirom1-header), so it likely works here too.
 
 | Item | Value |
 |---|---|
