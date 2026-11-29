@@ -87,7 +87,7 @@ The controller reports 4 pairs, but only 3 can be set, so the board likely has n
 
 You don't need this to use the box. It's how the [AG 5900 pair map](#ag-5900-pair-map) above was found, and you can use it to map another unit, such as an EG 6000.
 
-I mapped the pairs on the AG 5900, not on the EG 6000, because mapping needs a write to the controller. The script below only writes the Run-Time bypass setting, command `0x12`, which is the same write Lanner's own example uses. It never sends the save command `0x0B`, and the script sets `0x12` back to 0 when it ends, even on Ctrl+C.
+I mapped the pairs on the AG 5900, not on the EG 6000, because mapping needs a write to the controller and the 5900 is great for testing. The script below only writes the Run-Time bypass setting, command `0x12`, which is the same write Lanner's own example uses. It never sends the save command `0x0B`, and the script sets `0x12` back to 0 when it ends, even on Ctrl+C.
 
 > **Use one Ethernet cable only, and not the WAN.** An engaged pair joins its two ports, so two cables to the same switch make a loop, and a WAN cable paired with a LAN cable joins your ISP straight to that LAN device. Run the test from the serial console, not over SSH.
 
