@@ -10,6 +10,10 @@ This repository records the whole build: the hardware inside, the jumpers that m
 
 ## Which box to buy
 
+<a href="images/lanner-stack.jpg"><img src="images/lanner-stack.jpg" width="600" alt="Four 1U boxes stacked, top to bottom: WatchGuard Firebox M370, Nomadix EG 6000, WatchGuard Firebox M570 with a front module fitted, and Nomadix AG 5900. Spare front module plates and a Raspberry Pi Pico sit on top."></a>
+
+Top to bottom: the WatchGuard Firebox M370, Nomadix EG 6000, WatchGuard Firebox M570 and Nomadix AG 5900. Click the photo for full size.
+
 In my opinion, these are the picks on this Lanner platform. Prices are what I paid. Used sellers ask for more and prices vary, but always negotiate.
 
 | Box | What I paid | HW Gen | Best for |
