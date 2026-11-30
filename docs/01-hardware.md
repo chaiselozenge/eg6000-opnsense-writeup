@@ -22,6 +22,10 @@ You only use these when repeating the hardware checks discussed on this page:
 | As shipped | Intel Core i3-7101E, a Kaby Lake CPU with 2 cores, 4 threads, 3.9 GHz and no turbo, plus one 4 GB Transcend TS512MLH72V1H DDR4 ECC stick, running at 2133 MT/s. ECC is supported. |
 | Similar hardware | The WatchGuard Firebox M370, M470, and M570 use a very similar board. The WGXepc tool identifies those Fireboxes by the SMBIOS product name `NCB-4210WG`. See [section 13](13-m570.md) for the M570 and [section 14](14-m370.md) for the M370. |
 
+<a href="../images/eg6000-inside-labeled.jpg"><img src="../images/eg6000-inside-labeled.jpg" width="400" alt="Inside the EG 6000 with the lid off, labeled: IPMI module slot, LAN magnetics, SATA ports, mSATA slot, the non-functional and functional PCIe x8 slots, empty relay footprints, the USB header, the right-angle adapter and the rear PCIe opening."></a>
+
+Inside the EG 6000. The OEM plastic fan shroud is removed for this photo. The board has empty relay footprints next to the SFP ports. I haven't tested relays on an EG 6000 yet. The blue internal USB header is untested, so it might be USB 2 or USB 3. Click the photo for full size, or see the [unlabeled photo](../images/eg6000-inside.jpg).
+
 ## Microcode in the stock BIOS
 
 This is reference only, with nothing to do. It shows which CPU families the stock BIOS carries microcode for.
