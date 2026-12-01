@@ -49,7 +49,7 @@ You'll need a Phillips screwdriver, a CR2032 coin cell, compressed air or a soft
 | CPU | Intel Xeon E3-1240 v5, 4 cores and 8 threads, turbo enabled. |
 | RAM | 2 × 4 GB DDR4 ECC UDIMM, Transcend TS512MLH72V1H, dual channel at 2133 MT/s, ECC active |
 | Boot disk | 256 GB mSATA |
-| Add-in NIC | Intel X550-T2 in the back expansion slot using a 20 cm PCIe extension cable |
+| Add-in NIC | Intel X550-T2 in the back expansion slot using a PCIe extension cable sold as 20 cm |
 | Console | The front RJ45 port labeled "PMS", wired to COM1. Under OPNsense it carries the serial console at 115200 8N1. If you perform a BIOS patch, it'll display POST and BIOS Setup.|
 | Extras | Front LCD driven by LCDproc, the middle LED used as a WAN up/down light, using the reset switch for other tasks, checking the bypass relay status |
 
