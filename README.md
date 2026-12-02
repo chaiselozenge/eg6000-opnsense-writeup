@@ -60,7 +60,7 @@ You'll need a Phillips screwdriver, a CR2032 coin cell, compressed air or a soft
 3. [PCIe slots and NIC numbering](docs/03-pcie-and-nics.md): includes the tested front modules
 4. [BIOS console redirection](docs/04-bios-console-redirection.md): patching the BIOS settings with a Raspberry Pi Pico, or with AMI's flash tool from a Windows PE stick
 5. [BIOS settings](docs/05-bios-settings.md): what Setup offers, and what I chose
-6. [Installing OPNsense](docs/06-opnsense-install.md): serial install, first boot, rebuilding from a backup
+6. [Installing OPNsense](docs/06-opnsense-install.md): serial install, first boot, settings worth changing
 7. [Front LCD](docs/07-lcd.md): includes using the reset switch to wake the backlight
 8. [Status LED as a WAN indicator](docs/08-status-led.md)
 9. [Fans](docs/09-fans.md)
