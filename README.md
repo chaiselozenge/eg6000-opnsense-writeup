@@ -49,7 +49,7 @@ You'll need a Phillips screwdriver, a CR2032 coin cell, compressed air or a soft
 | CPU | Intel Xeon E3-1240 v5, 4 cores and 8 threads, turbo enabled. |
 | RAM | 2 × 4 GB DDR4 ECC UDIMM, Transcend TS512MLH72V1H, dual channel at 2133 MT/s, ECC active |
 | Boot disk | 256 GB mSATA |
-| Add-in NIC | Intel X550-T2 in the back expansion slot using a 20 cm PCIe extension cable |
+| Add-in NIC | Intel X550-T2 in the back expansion slot using a PCIe extension cable sold as 20 cm |
 | Console | The front RJ45 port labeled "PMS", wired to COM1. Under OPNsense it carries the serial console at 115200 8N1. If you perform a BIOS patch, it'll display POST and BIOS Setup.|
 | Extras | Front LCD driven by LCDproc, the middle LED used as a WAN up/down light, using the reset switch for other tasks, checking the bypass relay status |
 
@@ -60,7 +60,7 @@ You'll need a Phillips screwdriver, a CR2032 coin cell, compressed air or a soft
 3. [PCIe slots and NIC numbering](docs/03-pcie-and-nics.md): includes the tested front modules
 4. [BIOS console redirection](docs/04-bios-console-redirection.md): patching the BIOS settings with a Raspberry Pi Pico, or with AMI's flash tool from a Windows PE stick
 5. [BIOS settings](docs/05-bios-settings.md): what Setup offers, and what I chose
-6. [Installing OPNsense](docs/06-opnsense-install.md): serial install, first boot, rebuilding from a backup
+6. [Installing OPNsense](docs/06-opnsense-install.md): serial install, first boot, settings worth changing
 7. [Front LCD](docs/07-lcd.md): includes using the reset switch to wake the backlight
 8. [Status LED as a WAN indicator](docs/08-status-led.md)
 9. [Fans](docs/09-fans.md)
@@ -68,7 +68,7 @@ You'll need a Phillips screwdriver, a CR2032 coin cell, compressed air or a soft
 11. [Intel X550-T2](docs/11-x550.md): tested at 2.5 Gb/s
 12. [The Nomadix AG 5900](docs/12-ag5900.md): includes the J3 reset jumper and where its reset switch is wired
 13. [The WatchGuard Firebox M570](docs/13-m570.md)
-14. [The WatchGuard Firebox M370](docs/14-m370.md): incomplete
+14. [The WatchGuard Firebox M370](docs/14-m370.md)
 
 ## Credits and licenses
 
