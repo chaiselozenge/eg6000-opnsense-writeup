@@ -68,7 +68,7 @@ You'll need a Phillips screwdriver, a CR2032 coin cell, compressed air or a soft
 11. [Intel X550-T2](docs/11-x550.md): tested at 2.5 Gb/s
 12. [The Nomadix AG 5900](docs/12-ag5900.md): includes the J3 reset jumper and where its reset switch is wired
 13. [The WatchGuard Firebox M570](docs/13-m570.md)
-14. [The WatchGuard Firebox M370](docs/14-m370.md): incomplete
+14. [The WatchGuard Firebox M370](docs/14-m370.md)
 
 ## Credits and licenses
 
