@@ -4,7 +4,7 @@ The NCA-4210 has bypass relays on some pairs of onboard copper ports. An engaged
 
 **On my first EG 6000, bypass was disabled when I checked every relay pair in every mode, so every network port works independently.** WAN and LAN can go on any ports.
 
-My second EG 6000 has no bypass at all. Its relay footprints are empty and its bypass controller doesn't answer. So not every EG 6000 has bypass, and step 2 below tells you which kind you have.
+My first EG 6000 has the relays fitted, and they look the same as the AG 5900's. My second EG 6000 has no bypass at all. Its relay footprints are empty and its bypass controller doesn't answer. So not every EG 6000 has bypass, and step 2 below tells you which kind you have.
 
 ## Prerequisites
 
@@ -87,7 +87,7 @@ The AG 5900 gave exactly the same replies, so bypass is off on all its pairs too
 | 3 | `0x04` | ETH4 + ETH5, `igb4` + `igb5` |
 | 4 | `0x08` | None. The write doesn't stick: `0x08` reads back as `0x00`, and `0x0f` as `0x07`. |
 
-The controller reports 4 pairs, but only 3 can be set, so the board likely has no relay for pair 4. I saw each pair disconnect its two ports. I haven't mapped an EG 6000. My first one has the same controller and might use the same layout, but its ports are numbered differently, and it's my main router. My second one has no relays to map.
+The controller reports 4 pairs, but only 3 can be set, so the board likely has no relay for pair 4. I saw each pair disconnect its two ports. I haven't mapped an EG 6000. My first one has the same controller and relays that look the same, so it might use the same layout, but its ports are numbered differently, and it's my main router. My second one has no relays to map.
 
 For example, with pair 3 (ETH4 + ETH5) engaged, traffic passes straight through the relay. So a PC on ETH4 ignores the 5900 and is connected to whatever's on ETH5.
 
