@@ -29,7 +29,7 @@ On the EG 6000 with a RC-75842 adapter, `pciconf -lc ixl0` shows `link x8(x8) sp
 
 ## NIC numbering under OPNsense
 
-| Hardware | Without the module, as in my final build | With the ISM802A fitted |
+| Hardware | Without the module, as in the final build | With the ISM802A fitted |
 |---|---|---|
 | ISM802A, first i350 controller, on PCI bus 2 | Not present | `igb0`–`igb3` |
 | ISM802A, second i350 controller, on PCI bus 3 | Not present | `igb4`–`igb7` |

@@ -1,6 +1,6 @@
 # 2. Jumpers and headers
 
-The pinouts and the documented jumpers come from the Lanner NCA-4210 manual. Results marked **measured** are my own, on the EG 6000.
+The pinouts and the documented jumpers come from the Lanner NCA-4210 manual. Results marked **measured** come from tests on the EG 6000.
 
 ## Jumpers
 

@@ -100,7 +100,7 @@ This route changes the same setting without a programmer and without taking the 
 
 - **A Windows PC** with the Windows ADK and its Windows PE add-on installed. Run every PC step in the **Deployment and Imaging Tools Environment** window, opened with **Run as administrator**. The `edit` command used below comes with recent Windows builds. A tool like Claude managed this task nicely.
 - **AMI's AFU for Windows, version 5.x:** I used `AFUWINx64.exe` 5.17.01.0160 with its driver `amigendrv64.sys`, from AMI's `Aptio_V_AMI_Firmware_Update_Utility.zip`, in the `afu\afuwin\64\AfuWin64.zip` archive inside it. Older AFU builds fail on this BIOS. See [What didn't work](#what-didnt-work).
-- **A USB stick of 1 to 32 GB** that you're willing to erase. Several of my sticks silently corrupted large files, so the steps below add a check for the copy.
+- **A USB stick of 1 to 32 GB** that you're willing to erase. Several of the sticks I tried silently corrupted large files, so the steps below add a check for the copy.
 - **No bootable disk in the box while the stick runs.** Take any bootable media out for both boots. The EG 6000 tries SATA and mSATA before USB, and you can't pick a boot device without console redirection.
 - **Analysis tools** to find the setting in the dump: [UEFIExtract](https://github.com/LongSoft/UEFITool), as in the programmer route. Also [IFRExtractor-RS](https://github.com/LongSoft/IFRExtractor-RS).
 - **A hex editor** to change bytes in the dump, such as [HxD](https://mh-nexus.de/en/hxd/).
@@ -254,7 +254,7 @@ For reference, these were the offsets in `eg.rom` on the EG 6000 tested:
     ```
     findstr /i "verify= exit= error fail" %USB%\peran.txt
     ```
-    The line `ROM File Capsule Header checking ... Fail` is expected, because a plain dump has no signed capsule header. On my unit it didn't stop the write, and every other check passed.
+    The line `ROM File Capsule Header checking ... Fail` is expected, because a plain dump has no signed capsule header. In testing, it didn't stop the write, and every other check passed.
 4. Connect to the PMS port at 115200 8N1, and power on. POST should appear. To enter Setup, press Del or Esc, then Tab. Don't press F3 or choose Restore Defaults unless you really want to reflash again.
 
 ## EG 6000 details

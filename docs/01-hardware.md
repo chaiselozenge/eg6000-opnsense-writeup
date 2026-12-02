@@ -24,7 +24,7 @@ You only use these when repeating the hardware checks discussed on this page:
 
 <a href="../images/eg6000-inside-labeled.jpg"><img src="../images/eg6000-inside-labeled.jpg" width="400" alt="Inside the EG 6000 with the lid off, labeled: IPMI module slot, LAN magnetics, SATA ports, mSATA slot, the non-functional and functional PCIe x8 slots, empty relay footprints, the USB header, the right-angle adapter and the rear PCIe opening."></a>
 
-Inside the EG 6000. The OEM plastic fan shroud is removed for this photo. The board has empty relay footprints next to the SFP ports. I haven't tested relays on an EG 6000 yet. The blue internal USB header is untested, so it might be USB 2 or USB 3. Click the photo for full size, or see the [unlabeled photo](../images/eg6000-inside.jpg).
+Inside the second EG 6000. The OEM plastic fan shroud is removed for this photo. The relay footprints next to the SFP ports are empty, and the bypass controller doesn't answer, so this unit has no bypass. The first EG 6000 has the relays fitted, and its bypass controller answers. See [section 10](10-lan-bypass.md). The blue internal USB header is untested, so it might be USB 2 or USB 3. Click the photo for full size, or see the [unlabeled photo](../images/eg6000-inside.jpg).
 
 ## Microcode in the stock BIOS
 
@@ -72,7 +72,7 @@ Turbo results for the E3-1240 v6:
 
 The board has two DDR4 UDIMM slots that take ECC or non-ECC memory. The manual gives a limit of 16 GB per slot, 32 GB in total, at up to 2400 MT/s.
 
-> **Registered memory doesn't work.** These boards take unbuffered DIMMs only, so the registered ECC RDIMMs common in used server listings won't run. I tested an 8 GB DDR4-2400 RDIMM in my M370 and it didn't POST. The speaker beeped steadily and neither power switch responded, so I had to pull the power. With the stock UDIMM back in, it booted right away. [The Netgate M370 thread](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370/134) reports the same behavior.
+> **Registered memory doesn't work.** These boards take unbuffered DIMMs only, so the registered ECC RDIMMs common in used server listings won't run. I tested an 8 GB DDR4-2400 RDIMM in the M370 and it didn't POST. The speaker beeped steadily and neither power switch responded, so I had to pull the power. With the stock UDIMM back in, it booted right away. [The Netgate M370 thread](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370/134) reports the same behavior.
 
 | Configuration | Result |
 |---|---|

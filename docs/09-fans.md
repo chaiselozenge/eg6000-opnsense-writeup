@@ -67,7 +67,7 @@ kenv smbios.system.product="$ORIG" > /dev/null
 
 To check it, reboot, then run steps 1–3 above with `WGXepc -f`. The minimum should read your `FLOOR` value. To remove the setting, delete the file and reboot.
 
-I kept the stock value on my EG 6000, because it's already quiet, so I haven't run this exact hook on it. My M570 has used the same approach since October 2026. Its hook is a single line `/root/WGXepc -f 1e` because `WGXepc` recognizes the M570 without needing a name swap.
+I kept the stock value on the EG 6000, because it's already quiet, so I haven't run this exact hook on it. The M570 has used the same approach since October 2026. Its hook is a single line `/root/WGXepc -f 1e` because `WGXepc` recognizes the M570 without needing a name swap.
 
 ### Room for more fans
 
