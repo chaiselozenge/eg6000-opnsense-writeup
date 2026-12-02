@@ -6,7 +6,7 @@ This work owes a lot to the [pfSense on Watchguard M370](https://forum.netgate.c
 
 This repository records the whole build: the hardware inside, the jumpers that matter, how to get the BIOS onto the serial console, and how to get the LCD, the status LED and the fans working under OPNsense.
 
-> Every result here was measured on my own units unless a page says otherwise.
+> Every result here was measured on the units described here unless a page says otherwise.
 
 ## Which box to buy
 

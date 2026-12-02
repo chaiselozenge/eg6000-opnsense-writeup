@@ -72,7 +72,7 @@ Turbo results for the E3-1240 v6:
 
 The board has two DDR4 UDIMM slots that take ECC or non-ECC memory. The manual gives a limit of 16 GB per slot, 32 GB in total, at up to 2400 MT/s.
 
-> **Registered memory doesn't work.** These boards take unbuffered DIMMs only, so the registered ECC RDIMMs common in used server listings won't run. I tested an 8 GB DDR4-2400 RDIMM in my M370 and it didn't POST. The speaker beeped steadily and neither power switch responded, so I had to pull the power. With the stock UDIMM back in, it booted right away. [The Netgate M370 thread](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370/134) reports the same behavior.
+> **Registered memory doesn't work.** These boards take unbuffered DIMMs only, so the registered ECC RDIMMs common in used server listings won't run. I tested an 8 GB DDR4-2400 RDIMM in the M370 and it didn't POST. The speaker beeped steadily and neither power switch responded, so I had to pull the power. With the stock UDIMM back in, it booted right away. [The Netgate M370 thread](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370/134) reports the same behavior.
 
 | Configuration | Result |
 |---|---|

@@ -58,4 +58,4 @@ With OPNsense running, these pages get the rest of the box working:
 | [LAN bypass relays](10-lan-bypass.md) | Confirms the onboard bypass relays are off | Base-system commands only, read-only |
 | [Intel X550-T2](11-x550.md) | Adds two 10 GbE ports in the vertical slot | A PCIe extension cable |
 
-> **Note:** A full OPNsense reboot takes about 90 seconds, from link down to link up. I measured this with AdGuard Home, Suricata, NUT and the other plugins in my build loaded.
+> **Note:** A full OPNsense reboot takes about 90 seconds, from link down to link up. I measured this with AdGuard Home, Suricata, NUT and the other plugins in the build loaded.

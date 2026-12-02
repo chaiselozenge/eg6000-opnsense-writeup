@@ -213,7 +213,7 @@ The stock driver lights the panel for 30 seconds after LCDd starts. Its own wake
 
 LCDd shows each screen for `WaitTime` seconds, set in `/usr/local/etc/LCDd-sdeclcd.conf`. The plugin sets it to 5. The welcome text takes the first couple seconds after a press, so about 25 seconds are left for screens.
 
-- With `WaitTime=5`, that is about 5 screens. My 4 screens, I M U G, fit.
+- With `WaitTime=5`, that is about 5 screens. The 4 screens here, I M U G, fit.
 - `ServerScreen=on`, the plugin's default, adds LCDd's own status screen to the cycle, which takes one of those slots. `ServerScreen=off` frees it.
 - Put the screen you care about most first, because every press starts the cycle from the top.
 

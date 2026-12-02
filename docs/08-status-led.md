@@ -5,7 +5,7 @@ The front panel has three LEDs: power at the top, system status in the middle an
 ## Prerequisites
 
 - **WGXepc**, from the [WGXepc repository](https://github.com/stephenw10/WGXepc). I used the prebuilt `WGXepc64` binary at commit `620d7d3`, installed as `/usr/local/sbin/WGXepc` with mode 755.
-- **A WAN gateway monitored by OPNsense.** The script reads the gateway status that dpinger already tracks. My gateway is named `WAN_DHCP`.
+- **A WAN gateway monitored by OPNsense.** The script reads the gateway status that dpinger already tracks. The gateway here is named `WAN_DHCP`.
 
 ## How the LED is driven
 
