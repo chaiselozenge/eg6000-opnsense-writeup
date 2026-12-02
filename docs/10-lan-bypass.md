@@ -6,6 +6,8 @@ The NCA-4210 has bypass relays on some pairs of onboard copper ports. An engaged
 
 The first EG 6000 has the relays fitted, and they look the same as the AG 5900's. The second EG 6000 has no bypass at all. Its relay footprints are empty and its bypass controller doesn't answer. So not every EG 6000 has bypass, and step 2 below tells you which kind you have.
 
+You can also check by eye. The labeled [AG 5900 photo](12-ag5900.md) shows what fitted relays look like, next to the front ports. The [EG 6000 photo](01-hardware.md) shows the empty relay footprints on the second unit.
+
 ## Prerequisites
 
 - **Root shell on OPNsense.** The commands use `kldload`, `smbmsg` and `sh`, which are all in the base system.
