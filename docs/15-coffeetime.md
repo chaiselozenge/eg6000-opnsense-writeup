@@ -10,7 +10,7 @@ CoffeeTime is a community tool that adds Coffee Lake support to 100-series and C
 
 - **The programmer setup from [section 4](04-bios-console-redirection.md#prerequisites):** a Raspberry Pi Pico running pico-serprog, six jumper wires, and a flashrom host. Connect it to the `SPIROM1` header, as in [section 14](14-m370.md#back-up-the-bios-through-the-spirom1-header). The board stays in the chassis.
 - **BIOS console redirection already on.** The EG 6000 has no video output, so without it, a failed boot shows nothing at all. See [section 4](04-bios-console-redirection.md).
-- **A Windows PC or virtual machine for CoffeeTime 0.99.** Antivirus software often flags it, so the guide suggests a spare PC or a VM.
+- **A Windows PC or virtual machine for CoffeeTime 0.99.** The guide suggests a spare PC or a VM, because antivirus software often flags the program. I didn't run into that.
 - **A B0 stepping Coffee Lake CPU,** CPUID `906EB`, 65 W or less. See [Which CPUs](#which-cpus).
 - **A Phillips screwdriver and fresh thermal paste** for the CPU swap.
 
