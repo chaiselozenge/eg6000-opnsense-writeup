@@ -40,7 +40,7 @@ Stay at 65 W or less. The heatsink is passive.
 
 3. Repair the flash descriptor.
 
-   > **Warning:** Don't flash CoffeeTime's output as it is. On this BIOS, CoffeeTime writes a microcode table over the first 80 bytes of the image. That wipes the descriptor signature at `0x10` and the region table, so the board might not start.
+   > **Warning:** Don't flash CoffeeTime's output as it is. On this BIOS, CoffeeTime writes a microcode table over the first 80 bytes of the image. That wipes the descriptor signature at `0x10` and the region table, so the board might not start. Claude, Anthropic's AI assistant, found this by comparing CoffeeTime's output with the original read before the first flash.
 
    Copy the first 80 bytes back from the original read:
    ```sh
