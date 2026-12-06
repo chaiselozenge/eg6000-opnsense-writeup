@@ -96,4 +96,4 @@ Measured at the wall with the same Tapo P115 plug for both CPUs, on the CoffeeTi
 
 CoffeeTime itself changes nothing measurable: the Xeon draws the same on both BIOSes. The i3-8100 saves about 14 W at full load, and nothing at idle.
 
-**Inferred, pending a full test:** a lower-power CPU likely saves close to nothing in daily router use. The first EG 6000, the main router with an E3-1240 v5, averages about 29–30 W at the wall. Its peaks reach about 38–41 W, last about a minute, and recur every 1.5 to 2 hours. So the router spends nearly all its time near idle, where the i3-8100 and the Xeon draw the same.
+**Inferred, pending a full test:** a lower-power CPU likely saves close to nothing in daily router use. The first EG 6000, the main router with an E3-1240 v5, averages about 29–30 W at the wall, running a live 1 GbE WAN connection with normal household traffic. Its peaks reach about 38–41 W, last about a minute, and recur every 1.5 to 2 hours. So the router spends nearly all its time near idle, where the i3-8100 and the Xeon draw the same.
