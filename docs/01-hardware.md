@@ -73,7 +73,7 @@ Turbo results for the E3-1240 v6:
 
 ## Power draw
 
-I measured my second EG 6000 at the wall with a Tapo P115 smart plug. It had an E3-1240 v6, one 4 GB ECC stick, the HPE 562T X550 card, no front module, a 128 GB SSD, and the stock BIOS with turbo on.
+I measured the second EG 6000 at the wall with a Tapo P115 smart plug. It had an E3-1240 v6, one 4 GB ECC stick, the HPE 562T X550 card, no front module, a 128 GB SSD, and the stock BIOS with turbo on.
 
 | State | Draw |
 |---|---|
