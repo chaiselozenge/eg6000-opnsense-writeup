@@ -261,7 +261,7 @@ For reference, these were the offsets in `eg.rom` on the EG 6000 tested:
 
 **Flash chip:** Winbond W25Q128JVSQ, 16 MB, 3.3 V, 208-mil SOIC-8. It's chip **U12, on the underside of the board**, on the chipset side near R321, R325 and C259. An orange paint dot and a silkscreen triangle mark pin 1.
 
-The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming port. It works on the EG 6000, and the board doesn't need to come out of the chassis. I read the second EG 6000 through it twice, and the two reads had matching hashes. A full 16 MB write through it also worked. I used the same wiring and settings as on the M370: the Pico at 4M, the CMOS battery out, and the Pico's 3V3 pin powering the chip. The header layout matches the M370's. See [section 14](14-m370.md#back-up-the-bios-through-the-spirom1-header).
+The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming port. It works on the EG 6000, and the board doesn't need to come out of the chassis. I read the second EG 6000 through it twice, and the two reads had matching hashes. A full 16 MB write through it also worked. I used the same wiring and settings as on the M370: the Pico at 4M, the CMOS battery out, and the Pico's 3V3 pin powering the chip. The header layout matches the M370's. Seen from the front of the case, the silkscreen marks pins 9 and 10 on the right side. See [section 14](14-m370.md#back-up-the-bios-through-the-spirom1-header).
 
 | Item | Value |
 |---|---|
