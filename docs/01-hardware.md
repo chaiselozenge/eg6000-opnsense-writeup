@@ -51,7 +51,7 @@ I tested these CPUs with no BIOS changes:
 | Xeon E3-1240 v5, 80 W | **Kept.** ECC works. With turbo off, a full 8-thread AES load from `openssl speed -multi 8` peaked at 66–74 °C on the stock heatsink. |
 | Xeon E3-1240 v6, 72 W | Tested on EG 6000 with its stock BIOS. ECC works, and the BIOS carries microcode revision `0x84` for it. See the turbo results below. |
 | i7-7700K, 91 W | Boots, and RAM runs at 2400 MT/s. It reached 97 °C on the stock heatsink and 85 °C with a 1U active cooler, so I didn't keep it. |
-| i3-8100, SR3N5, B0 stepping | **Doesn't POST** on the stock BG0 BIOS. It powers on, the LCD flashes, and the box shuts off. |
+| i3-8100, SR3N5, B0 stepping | **Doesn't POST** on the stock BG0 BIOS. It powers on, the LCD flashes, and the box shuts off. It does boot after the BIOS is patched with [CoffeeTime](https://oldrigrevive.com/lga-1151/coffee-mod-guide/) 0.99, a community mod that adds Coffee Lake support. ECC works, and a 5-minute 4-thread AES load peaked at 67 °C on the stock heatsink. The CoffeeTime steps and the remaining tests will get their own section. |
 
 The BIOS ships with turbo disabled. With BIOS access, I enabled turbo. See [section 4](04-bios-console-redirection.md) for how.
 
