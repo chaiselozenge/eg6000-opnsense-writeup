@@ -19,7 +19,7 @@ I recommend the programmer route as it's cheap insurance to a full recovery.
 
 - **Programmer, about $25:**
   - A Raspberry Pi Pico (RP2040) with headers. The Pico runs at 3.3 V. The common CH341A programmer drives about 5 V on its data lines, which can damage a 3.3 V chip.
-  - A SOIC-8 test clip with a DIP-8 adapter board. You only need it to reach the chip under the board. The `SPIROM1` header on top of the board needs only the jumper wires.
+  - A SOIC-8 test clip with a DIP-8 adapter board. You only need it to connect to the chip itself, which is under the board. The `SPIROM1` header on top of the board needs only the jumper wires.
   - 6 female-to-female Dupont jumper wires.
 - **Pico firmware:** [pico-serprog](https://github.com/stacksmashing/pico-serprog). I built commit `7f4c4b7` from source, because the project publishes no release binary.
 - **A host computer for flashrom.** I used another OPNsense box running FreeBSD 15.1 with flashrom 1.6.0.
