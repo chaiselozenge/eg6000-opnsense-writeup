@@ -59,7 +59,7 @@ This is the recommended route. It reads the chip, patches the setting in the cop
 
 1. Load the Pico firmware. Hold BOOTSEL while you plug the Pico into USB, then copy `pico_serprog.uf2` to the `RPI-RP2` drive that appears.
 2. Disconnect all power from the target board: pull the power cord and remove the CMOS battery. The Pico powers the chip through VCC.
-3. Connect the Pico to the chip. On the EG 6000, the simplest way is the `SPIROM1` header on top of the board, using the [header wiring in section 14](14-m370.md#back-up-the-bios-through-the-spirom1-header). If a PCIe extension cable is fitted in the vertical slot, unplug it first, because it blocks the header. The other way is a clip on the chip under the motherboard, which means taking the board out. Then plug the Pico into the other host. On FreeBSD, the Pico appears as `/dev/cuaU0`. Install flashrom with `pkg install -y flashrom`.
+3. Connect the Pico to the chip. On the EG 6000, the simplest way is the `SPIROM1` header on top of the board, using the [header wiring in section 14](14-m370.md#back-up-the-bios-through-the-spirom1-header). The other way is a clip on the chip under the motherboard, which means taking the board out. Then plug the Pico into the other host. On FreeBSD, the Pico appears as `/dev/cuaU0`. Install flashrom with `pkg install -y flashrom`.
 4. Identify the chip:
    ```sh
    flashrom -p serprog:dev=/dev/cuaU0:115200,spispeed=4M
