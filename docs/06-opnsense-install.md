@@ -50,7 +50,7 @@ With OPNsense running, these pages get the rest of the box working:
 
 | Page | What it does | Needs |
 |---|---|---|
-| [BIOS console redirection](04-bios-console-redirection.md) | Shows POST and BIOS Setup on the PMS port | An external flash programmer and the board out of the chassis, or a Windows PE USB stick with AMI's flash tool |
+| [BIOS console redirection](04-bios-console-redirection.md) | Shows POST and BIOS Setup on the PMS port | An external flash programmer on the board's `SPIROM1` header, or a Windows PE USB stick with AMI's flash tool |
 | [BIOS settings](05-bios-settings.md) | Turns on turbo, sets the clock to UTC, and fixes the boot order | BIOS console redirection |
 | [Front LCD](07-lcd.md) | Shows system status on the front display, with the backlight kept on | The `os-lcdproc-sdeclcd` plugin and a 4-byte driver patch |
 | [Status LED](08-status-led.md) | Turns the middle LED green or red with the WAN gateway state | WGXepc and a small boot script |

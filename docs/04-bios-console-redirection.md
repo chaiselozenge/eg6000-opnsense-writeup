@@ -19,7 +19,7 @@ I recommend the programmer route as it's cheap insurance to a full recovery.
 
 - **Programmer, about $25:**
   - A Raspberry Pi Pico (RP2040) with headers. The Pico runs at 3.3 V. The common CH341A programmer drives about 5 V on its data lines, which can damage a 3.3 V chip.
-  - A SOIC-8 test clip with a DIP-8 adapter board.
+  - A SOIC-8 test clip with a DIP-8 adapter board. You only need it to reach the chip under the board. The `SPIROM1` header on top of the board needs only the jumper wires.
   - 6 female-to-female Dupont jumper wires.
 - **Pico firmware:** [pico-serprog](https://github.com/stacksmashing/pico-serprog). I built commit `7f4c4b7` from source, because the project publishes no release binary.
 - **A host computer for flashrom.** I used another OPNsense box running FreeBSD 15.1 with flashrom 1.6.0.
@@ -59,7 +59,7 @@ This is the recommended route. It reads the chip, patches the setting in the cop
 
 1. Load the Pico firmware. Hold BOOTSEL while you plug the Pico into USB, then copy `pico_serprog.uf2` to the `RPI-RP2` drive that appears.
 2. Disconnect all power from the target board: pull the power cord and remove the CMOS battery. The Pico powers the chip through VCC.
-3. Clip onto the chip under the motherboard, and plug the Pico into the other host. On FreeBSD, the Pico appears as `/dev/cuaU0`. Install flashrom with `pkg install -y flashrom`.
+3. Connect the Pico to the chip. On the EG 6000, the simplest way is the `SPIROM1` header on top of the board, using the [header wiring in section 14](14-m370.md#back-up-the-bios-through-the-spirom1-header). If a PCIe extension cable is fitted in the vertical slot, unplug it first, because it blocks the header. The other way is a clip on the chip under the motherboard, which means taking the board out. Then plug the Pico into the other host. On FreeBSD, the Pico appears as `/dev/cuaU0`. Install flashrom with `pkg install -y flashrom`.
 4. Identify the chip:
    ```sh
    flashrom -p serprog:dev=/dev/cuaU0:115200,spispeed=4M
