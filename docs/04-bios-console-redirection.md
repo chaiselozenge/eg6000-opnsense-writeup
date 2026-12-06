@@ -19,7 +19,7 @@ I recommend the programmer route as it's cheap insurance to a full recovery.
 
 - **Programmer, about $25:**
   - A Raspberry Pi Pico (RP2040) with headers. The Pico runs at 3.3 V. The common CH341A programmer drives about 5 V on its data lines, which can damage a 3.3 V chip.
-  - A SOIC-8 test clip with a DIP-8 adapter board.
+  - A SOIC-8 test clip with a DIP-8 adapter board. You only need it to connect to the chip itself, which is under the board. The `SPIROM1` header on top of the board needs only the jumper wires.
   - 6 female-to-female Dupont jumper wires.
 - **Pico firmware:** [pico-serprog](https://github.com/stacksmashing/pico-serprog). I built commit `7f4c4b7` from source, because the project publishes no release binary.
 - **A host computer for flashrom.** I used another OPNsense box running FreeBSD 15.1 with flashrom 1.6.0.
@@ -59,7 +59,7 @@ This is the recommended route. It reads the chip, patches the setting in the cop
 
 1. Load the Pico firmware. Hold BOOTSEL while you plug the Pico into USB, then copy `pico_serprog.uf2` to the `RPI-RP2` drive that appears.
 2. Disconnect all power from the target board: pull the power cord and remove the CMOS battery. The Pico powers the chip through VCC.
-3. Clip onto the chip under the motherboard, and plug the Pico into the other host. On FreeBSD, the Pico appears as `/dev/cuaU0`. Install flashrom with `pkg install -y flashrom`.
+3. Connect the Pico to the chip. On the EG 6000, the simplest way is the `SPIROM1` header on top of the board, using the [header wiring in section 14](14-m370.md#back-up-the-bios-through-the-spirom1-header). The other way is a clip on the chip under the motherboard, which means taking the board out. Then plug the Pico into the other host. On FreeBSD, the Pico appears as `/dev/cuaU0`. Install flashrom with `pkg install -y flashrom`.
 4. Identify the chip:
    ```sh
    flashrom -p serprog:dev=/dev/cuaU0:115200,spispeed=4M
@@ -261,7 +261,7 @@ For reference, these were the offsets in `eg.rom` on the EG 6000 tested:
 
 **Flash chip:** Winbond W25Q128JVSQ, 16 MB, 3.3 V, 208-mil SOIC-8. It's chip **U12, on the underside of the board**, on the chipset side near R321, R325 and C259. An orange paint dot and a silkscreen triangle mark pin 1.
 
-The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming port. I haven't tested it on the EG 6000. The same header worked on the M370, see [section 14](14-m370.md#back-up-the-bios-through-the-spirom1-header), so it likely works here too.
+The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming port. It works on the EG 6000, and the board doesn't need to come out of the chassis. I read my second EG 6000 through it twice, and the two reads had matching hashes. A full 16 MB write through it also worked. I used the same wiring and settings as on the M370: the Pico at 4M, the CMOS battery out, and the Pico's 3V3 pin powering the chip. The header layout matches the M370's. See [section 14](14-m370.md#back-up-the-bios-through-the-spirom1-header).
 
 | Item | Value |
 |---|---|
