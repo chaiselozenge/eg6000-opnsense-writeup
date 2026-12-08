@@ -8,12 +8,12 @@ The AG 5900 runs coreboot with a SeaBIOS payload, in place of its 2015 AMI BIOS.
 
 - **An AG 5900 with a working Pico setup.** See [section 4](04-bios-console-redirection.md#prerequisites). The flash chip and `SPIROM1` header are on top of the board, see [section 12](12-ag5900.md#bios-console-redirection-patch).
 - **A verified full-chip read of the stock BIOS,** read twice with matching hashes. It's the undo image, and the source of the descriptor, Management Engine and GbE regions that the build reuses.
-- **A Linux host to build coreboot,** with coreboot's own toolchain.
+- **A Linux host to build coreboot.** This build used Ubuntu 24.04, see [Build base](#build-base).
 - **A serial terminal on the front Console port,** at 115200 8N1. coreboot and SeaBIOS log there, and the box has no video output.
 
 ## What works
 
-Checked under OPNsense after booting coreboot, with the stock CPU and memory: the Core i3-4330 and 2 GB of Transcend DDR3 ECC.
+Checked under OPNsense after booting coreboot, with the stock CPU and memory: the Core i3-4330 and two 2 GB Transcend DDR3 ECC modules, part TS256MLK72V3U, for 4 GB in all.
 
 | Feature | Result |
 |---|---|
@@ -29,6 +29,22 @@ Checked under OPNsense after booting coreboot, with the stock CPU and memory: th
 ## How the build is set up
 
 The port files and images aren't published. This section gives what a similar port needs, with the values taken from the stock BIOS on this board.
+
+### Build base
+
+| Item | Detail |
+|---|---|
+| coreboot | Upstream `main` at commit `8c6f33f0419bf166bd49888d1fe9bcd12c63d0cb`, from 2026-12-07, not a tagged release |
+| New board | `src/mainboard/lanner/mb7584` |
+| Local change 1 | `src/southbridge/intel/lynxpoint/pch_minimal.h`: `DEFAULT_GPIOBASE` from `0x480` to `0x1c00`, see the GPIO base row below |
+| Local change 2 | `util/autoport/lynxpoint.go`: fills in zeros for SATA at 0:1f.2 and xHCI at 0:14.0 when they're missing from the logs. The stock BIOS hides both devices, so autoport can't read them. |
+| Payload | SeaBIOS, at coreboot's stable pin |
+| Microcode | coreboot's `intel-microcode` submodule, commit `d71fe4e` from 2026-11-10 |
+| Memory init | Native, with no `mrc.bin` |
+| Toolchain | Ubuntu 24.04 packages with `CONFIG_ANY_TOOLCHAIN=y`, not coreboot's own cross-compiler: gcc-14 14.2.0 with gcc-14-multilib, used as `x86_64-linux-gnu-gcc`, binutils 2.42 and iasl 20230628 |
+| Regions | `ifdtool -x` on the stock full-chip read gives the descriptor, Management Engine and GbE region files. The build writes them back unchanged, and only the BIOS region is coreboot. |
+
+### Board settings
 
 | Item | Setting |
 |---|---|
@@ -72,7 +88,7 @@ The CPU fan runs the stock curve: SMART FAN IV on the CPU's PECI temperature, 50
 
 Interrupt routing and the USB 2 port settings were copied from the stock BIOS with coreboot's `autoport` tool. The USB port lengths are estimates.
 
-The images hold the Management Engine and GbE regions read from this board, including its MAC address, so I don't publish them. Build your own from your board's stock read. coreboot's `ifdtool -x` splits the stock read into the region files the build uses.
+The images hold the Management Engine and GbE regions read from this board, including its MAC address, so I don't publish them. Build your own from your board's stock read.
 
 ## Flash and recover
 
