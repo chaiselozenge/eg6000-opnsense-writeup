@@ -70,6 +70,7 @@ You'll need a Phillips screwdriver, a CR2032 coin cell, compressed air or a soft
 13. [The WatchGuard Firebox M570](docs/13-m570.md)
 14. [The WatchGuard Firebox M370](docs/14-m370.md)
 15. [Coffee Lake CPUs with CoffeeTime](docs/15-coffeetime.md): running an i3-8100 on a patched BIOS
+16. [coreboot on the AG 5900](docs/16-coreboot-ag5900.md): an open-source BIOS replacement, with turbo
 
 ## Credits and licenses
 
@@ -89,4 +90,5 @@ Thanks to the people behind these projects:
 | [UEFITool](https://github.com/LongSoft/UEFITool) | Finding the Setup settings in the BIOS image |
 | [IFRExtractor-RS](https://github.com/LongSoft/IFRExtractor-RS) | Mapping Setup options to their offsets |
 | [MCExtractor](https://github.com/platomav/MCExtractor) | Listing the CPU microcode in the BIOS |
+| [coreboot](https://www.coreboot.org/) and [SeaBIOS](https://www.seabios.org/) | The open-source BIOS on the AG 5900 |
 | [LGA1151 Coffee Mod guide](https://oldrigrevive.com/lga-1151/coffee-mod-guide/), oldrigrevive.com, and CoffeeTime | Patching the BIOS for Coffee Lake CPUs |
