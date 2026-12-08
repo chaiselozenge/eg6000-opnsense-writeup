@@ -4,7 +4,7 @@ This page lists the settings I chose in Setup. I captured the menus over the ser
 
 You need console redirection working first. See [section 4](04-bios-console-redirection.md).
 
-To enter Setup, press **Del** or **Esc** during POST, then **Tab**.
+To enter Setup, press **Esc** during POST.
 
 > **Don't press F3 or choose Restore Defaults.** Both turn console redirection off again, and this BIOS has no "Save as User Defaults" option.
 
