@@ -11,6 +11,25 @@ The AG 5900 runs coreboot with a SeaBIOS payload, in place of its 2015 AMI BIOS.
 - **A Linux host to build coreboot.** This build used Ubuntu 24.04, see [Build base](#build-base).
 - **A serial terminal on the front Console port,** at 115200 8N1. coreboot and SeaBIOS log there, and the box has no video output.
 
+## Optional prep: flash from OPNsense
+
+Clearing BIOS Lock lets later BIOS writes, such as a new coreboot build or a return to the stock BIOS, go from OPNsense instead of the Pico.
+
+The stock BIOS turns on BIOS Lock, so `flashrom -p internal` can't write the BIOS from OPNsense. Setup hides the option on this board. Clearing it takes one programmer write. After that, `flashrom` can update the BIOS from the running system.
+
+| Item | Value |
+|---|---|
+| BIOS Lock setting | Setup variable offset `0x87`. Change it from `01` to `00`. |
+| Bytes to patch | `0xC0010F` for StdDefaults, and `0xC06267` for the live Setup |
+
+Patch both bytes in a full-chip read, and write it once with the Pico, as in [section 4](04-bios-console-redirection.md#programmer-route-patch-the-setting). `flashrom -p internal` then reports `BIOS Lock Enable: disabled`. It also reports `SPI Configuration is locked down`. That doesn't block a BIOS write.
+
+> **Warning:** The next command overwrites the BIOS region. Keep the original full-chip read and the Pico at hand, so you can recover from a bad write.
+
+```sh
+flashrom -p internal --ifd -i bios -w new-bios.bin
+```
+
 ## What works
 
 Checked under OPNsense after booting coreboot, with the stock CPU and memory: the Core i3-4330 and two 2 GB Transcend DDR3 ECC modules, part TS256MLK72V3U, for 4 GB in all.
