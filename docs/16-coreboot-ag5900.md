@@ -11,11 +11,11 @@ The AG 5900 runs coreboot with a SeaBIOS payload, in place of its 2015 AMI BIOS.
 - **A Linux host to build coreboot.** This build used Ubuntu 24.04, see [Build base](#build-base).
 - **A serial terminal on the front Console port,** at 115200 8N1. coreboot and SeaBIOS log there, and the box has no video output.
 
-## Optional prep: flash from OPNsense
+## Optional prep: flash in place
 
-Clearing BIOS Lock lets later BIOS writes, such as a new coreboot build or a return to the stock BIOS, go from OPNsense instead of the Pico.
+Clearing BIOS Lock lets later BIOS writes, such as a new coreboot build or a return to the stock BIOS, be done in place with `flashrom -p internal --ifd -i bios -w <file>` from a Linux live USB, instead of opening the box for the Pico. This was tested with a USB key set up for building and flashing coreboot. Keep the Pico for recovery if a write fails.
 
-The stock BIOS turns on BIOS Lock, so `flashrom -p internal` can't write the BIOS from OPNsense. Setup hides the option on this board. Clearing it takes one programmer write. After that, `flashrom` can update the BIOS from the running system.
+The stock BIOS turns on BIOS Lock, so `flashrom -p internal` can't write the BIOS from the running system. Setup hides the option on this board. Clearing it takes one programmer write. After that, `flashrom` can update the BIOS from the running system.
 
 | Item | Value |
 |---|---|
