@@ -1,6 +1,6 @@
 # 16. coreboot on the AG 5900
 
-The AG 5900 runs coreboot with a SeaBIOS payload, in place of its 2015 AMI BIOS. Every feature I checked works, including turbo, which the stock BIOS never turns on. It uses a new coreboot port for the Lanner MB-7584 board.
+The AG 5900 runs coreboot with a SeaBIOS payload, in place of its 2015 AMI BIOS. Every feature I checked works, including turbo, which the stock BIOS never turns on. It uses a new coreboot port for the Lanner MB-7584 board. The port was written with Claude, Anthropic's AI assistant.
 
 > **Warning:** This replaces the whole BIOS. Keep a verified full-chip read of the stock BIOS and the Pico programmer at hand before the first flash. Without them, a coreboot build that doesn't start can't be undone.
 
@@ -13,7 +13,7 @@ The AG 5900 runs coreboot with a SeaBIOS payload, in place of its 2015 AMI BIOS.
 
 ## What works
 
-Checked after booting coreboot:
+Checked under OPNsense after booting coreboot, with the stock CPU and memory: the Core i3-4330 and 2 GB of Transcend DDR3 ECC.
 
 | Feature | Result |
 |---|---|
@@ -28,18 +28,51 @@ Checked after booting coreboot:
 
 ## How the build is set up
 
+The port files and images aren't published. This section gives what a similar port needs, with the values taken from the stock BIOS on this board.
+
 | Item | Setting |
 |---|---|
-| Board | New `lanner/mb7584` port, on coreboot's Haswell and Lynx Point code |
-| Memory init | Native, `CONFIG_USE_NATIVE_RAMINIT` |
-| Payload | SeaBIOS, with its serial console on `0x3f8` |
+| Board | New `lanner/mb7584` port, on coreboot's Haswell and Lynx Point code. 16 MB flash, GbE region in the descriptor, NCT6776 Super I/O. |
+| Memory init | Native, `CONFIG_USE_NATIVE_RAMINIT`, with `CONFIG_CACHE_MRC_SETTINGS` |
+| SPD addresses | `0x50` and `0x52`, one DIMM slot per channel |
+| Payload | SeaBIOS stable, with its serial console on `0x3f8` |
 | Reused regions | The flash descriptor, Management Engine and GbE regions from the stock read. The Management Engine's PCI device is hidden. |
-| PCIe | Root ports 0:1:0, 0:1:1 and 0:1:2 all enabled, so the J1 lane split decides what appears |
-| SATA | Ports 0, 1, 4 and 5, matching the board's wiring. See the Storage row in [section 12](12-ag5900.md#differences-from-the-eg-6000). |
-| Super I/O | The NCT6776F parallel port at `0x378` for the LCD, and both serial ports |
+| Flash lock | None, `CONFIG_BOOTMEDIA_LOCK_NONE`, so the BIOS region can be written from the OS |
+| CBFS size | `0x300000` |
+| PCIe | Root ports 0:1:0, 0:1:1 and 0:1:2 all enabled, so the J1 lane split decides what appears. PCH root ports 1 to 6 for the six i210s, 7 and 8 off. The PCH's own GbE is off. |
+| ASPM | Off on every link, as on the stock BIOS. Lynx Point code turns it on, so the board code clears it after device setup. |
+| SATA | Ports 0, 1, 4 and 5, port map `0x33`, matching the board's wiring. See the Storage row in [section 12](12-ag5900.md#differences-from-the-eg-6000). |
+| USB | xHCI on, both EHCI controllers on |
+| Graphics | The integrated GPU is off. The box has no display output. |
+| LPC decodes | `0xA00`, size `0x100`, for the Super I/O watchdog, GPIO and hardware monitor. `0xCA0`, size `0x10`, for the IPMI interface. |
 | GPIO base | `0x1C00`, the same as the stock BIOS, through a one-line change to coreboot's Lynx Point code. Without it, WGXepc and the reset switch reader `rstbtn` look in the wrong place. |
 
-The built images hold the Management Engine and GbE regions read from this board, including its MAC address, so I don't publish them. Build your own from your board's stock read.
+### Super I/O
+
+The NCT6776F at `0x2E` needs these logical devices:
+
+| Device | Setting |
+|---|---|
+| Parallel port | `0x378`, IRQ 5, DMA 4, for the LCD |
+| Serial port A | `0x3F8`, IRQ 4, the front Console port |
+| Serial port B | `0x2F8`, IRQ 3, the J18 header |
+| Keyboard controller | On, as the stock BIOS leaves it |
+| Hardware monitor | `0xA30` |
+| Floppy and CIR | Off |
+
+The board also needs the LPC bridge to decode the parallel port and serial port B, since coreboot's Lynx Point code only decodes serial port A.
+
+The rest of the Super I/O state is copied raw from the stock BIOS, read with `superiotool -deV` while it ran. This covers the pin multiplexing, the GPIO banks for the status LED, the watchdog base, power-state bits and deep sleep. Software that drives the LED, LCD and bypass then finds the board as it was under the stock BIOS.
+
+### Fans
+
+The CPU fan runs the stock curve: SMART FAN IV on the CPU's PECI temperature, 50, 65, 65 and 75 °C to duty 60, 80, 100 and 200 of 255, full speed above 80 °C. The system and auxiliary fan outputs stay in manual mode at 0, as on the stock BIOS. A build option swaps in a quieter curve of 55, 65, 70 and 75 °C to 40, 60, 90 and 180.
+
+### Other board data
+
+Interrupt routing and the USB 2 port settings were copied from the stock BIOS with coreboot's `autoport` tool. The USB port lengths are estimates.
+
+The images hold the Management Engine and GbE regions read from this board, including its MAC address, so I don't publish them. Build your own from your board's stock read. coreboot's `ifdtool -x` splits the stock read into the region files the build uses.
 
 ## Flash and recover
 
