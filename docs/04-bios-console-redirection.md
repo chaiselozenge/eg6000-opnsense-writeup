@@ -255,7 +255,7 @@ For reference, these were the offsets in `eg.rom` on the EG 6000 tested:
     findstr /i "verify= exit= error fail" %USB%\peran.txt
     ```
     The line `ROM File Capsule Header checking ... Fail` is expected, because a plain dump has no signed capsule header. In testing, it didn't stop the write, and every other check passed.
-4. Connect to the PMS port at 115200 8N1, and power on. POST should appear. To enter Setup, press Del or Esc, then Tab. Don't press F3 or choose Restore Defaults unless you really want to reflash again.
+4. Connect to the PMS port at 115200 8N1, and power on. POST should appear. To enter Setup, press Esc during POST. Don't press F3 or choose Restore Defaults unless you really want to reflash again.
 
 ## EG 6000 details
 
