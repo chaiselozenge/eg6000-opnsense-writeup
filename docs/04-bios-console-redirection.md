@@ -83,7 +83,7 @@ The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming por
 | M570 | Pins 9 and 10 on the right |
 | AG 5900 | Pins 9 and 10 on the **left** |
 
-![The 2x5 SPIROM1 header on the M570, next to the CMOS battery. The silkscreen marks pin 2 at the top left, pin 10 at the top right and pin 9 at the bottom right.](../images/m570-spirom1-header.jpg)
+<a href="../images/m570-spirom1-header.jpg"><img src="../images/m570-spirom1-header.jpg" width="400" alt="The 2x5 SPIROM1 header on the M570, next to the CMOS battery. The silkscreen marks pin 2 at the top left, pin 10 at the top right and pin 9 at the bottom right."></a>
 
 *The M570's `SPIROM1` header, with pins 9 and 10 on the right, as on the EG 6000 and M370. Even pins are on the top row, odd pins on the bottom.*
 
