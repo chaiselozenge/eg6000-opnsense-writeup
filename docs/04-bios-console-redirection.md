@@ -53,13 +53,51 @@ Leave chip pins 3 and 7, WP and HOLD, unconnected. The board's own pull-up resis
 
 To find the Pico's pins, hold it component side up with the USB connector at the top. Pins 1–20 run down the left side, and pins 21–40 run up the right side.
 
+### SPIROM1 header
+
+The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming port. It reaches the flash chip without a clip and without taking the board out. The EG 6000, AG 5900, M370 and M570 all have it. The pinout comes from Lanner's FW-8759 manual, which uses the same header, and matches the EG 6000, AG 5900 and M370, the three boxes I read through it.
+
+| Pin | Signal | Pin | Signal |
+|---|---|---|---|
+| 1 | Not connected | 2 | Not connected |
+| 3 | CS | 4 | 3.3 V |
+| 5 | MISO | 6 | HOLD, leave unconnected |
+| 7 | Not connected | 8 | CLK |
+| 9 | GND | 10 | MOSI |
+
+| Pico pin | Signal | `SPIROM1` pin |
+|---|---|---|
+| 2, GP1 | CS | 3 |
+| 3, GND | GND | 9 |
+| 4, GP2 | CLK | 8 |
+| 5, GP3 | MOSI | 10 |
+| 6, GP4 | MISO | 5 |
+| 36, 3V3 OUT | VCC | 4 |
+
+**Orientation:** the silkscreen marks pin 2 and pin 10 at the ends of one row, and pin 9 at the end of the other. The header doesn't face the same way on every board:
+
+| Box | Seen from the front of the case |
+|---|---|
+| EG 6000 | Pins 9 and 10 on the right |
+| M370 | Pins 9 and 10 on the right |
+| M570 | Pins 9 and 10 on the right |
+| AG 5900 | Pins 9 and 10 on the **left** |
+
+<a href="../images/m570-spirom1-header.jpg"><img src="../images/m570-spirom1-header.jpg" width="400" alt="The 2x5 SPIROM1 header on the M570, next to the CMOS battery. The silkscreen marks pin 2 at the top left, pin 10 at the top right and pin 9 at the bottom right."></a>
+
+*The M570's `SPIROM1` header, with pins 9 and 10 on the right, as on the EG 6000 and M370. Even pins are on the top row, odd pins on the bottom.*
+
+Optionally, confirm the orientation with a multimeter in continuity mode before wiring. Pin 9 should beep to a screw hole, and pin 4 shouldn't.
+
+On the EG 6000, AG 5900 and M370, the Pico's 3V3 pin powered the chip with the CMOS battery out, at `spispeed=4M`. If flashrom finds no chip, try `spispeed=1M` first.
+
 ## Programmer route: patch the setting
 
 This is the recommended route. It reads the chip, patches the setting in the copy, and writes it back, and the original read is your undo.
 
-1. Load the Pico firmware. Hold BOOTSEL while you plug the Pico into USB, then copy `pico_serprog.uf2` to the `RPI-RP2` drive that appears.
+1. Load the firmware onto the Pico. Hold BOOTSEL while you plug the Pico into USB, then copy `pico_serprog.uf2` to the `RPI-RP2` drive that appears.
 2. Disconnect all power from the target board: pull the power cord and remove the CMOS battery. The Pico powers the chip through VCC.
-3. Connect the Pico to the chip. On the EG 6000, the simplest way is the `SPIROM1` header on top of the board, using the [header wiring in section 14](14-m370.md#back-up-the-bios-through-the-spirom1-header). The other way is a clip on the chip under the motherboard, which means taking the board out. Then plug the Pico into the other host. On FreeBSD, the Pico appears as `/dev/cuaU0`. Install flashrom with `pkg install -y flashrom`.
+3. Connect the Pico to the chip. On the EG 6000, the simplest way is the `SPIROM1` header on top of the board, using the [header wiring](#spirom1-header). The other way is a clip on the chip under the motherboard, which means taking the board out. Then plug the Pico into the other host. On FreeBSD, the Pico appears as `/dev/cuaU0`. Install flashrom with `pkg install -y flashrom`.
 4. Identify the chip:
    ```sh
    flashrom -p serprog:dev=/dev/cuaU0:115200,spispeed=4M
@@ -261,7 +299,7 @@ For reference, these were the offsets in `eg.rom` on the EG 6000 tested:
 
 **Flash chip:** Winbond W25Q128JVSQ, 16 MB, 3.3 V, 208-mil SOIC-8. It's chip **U12, on the underside of the board**, on the chipset side near R321, R325 and C259. An orange paint dot and a silkscreen triangle mark pin 1.
 
-The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming port. It works on the EG 6000, and the board doesn't need to come out of the chassis. I read the second EG 6000 through it twice, and the two reads had matching hashes. A full 16 MB write through it also worked. I used the same wiring and settings as on the M370: the Pico at 4M, the CMOS battery out, and the Pico's 3V3 pin powering the chip. The header layout matches the M370's. Seen from the front of the case, the silkscreen marks pins 9 and 10 on the right side. See [section 14](14-m370.md#back-up-the-bios-through-the-spirom1-header).
+The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming port. It works on the EG 6000, and the board doesn't need to come out of the chassis. A full 16 MB write through it also worked. I used the same wiring and settings as on the M370: the Pico at 4M, the CMOS battery out, and the Pico's 3V3 pin powering the chip. For the pinout and orientation, see [SPIROM1 header](#spirom1-header).
 
 | Item | Value |
 |---|---|

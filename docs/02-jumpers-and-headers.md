@@ -62,6 +62,20 @@ The manual lists only 8 signals. Their order matches the common DTK pinout, so p
 |---|---|---|---|---|---|---|---|---|---|
 | Signal | DCD | DSR | RxD | RTS | TxD | CTS | DTR | RI | GND, inferred |
 
+## SPIROM1: BIOS flash header, 2x5
+
+Lanner's factory programming port for the BIOS flash chip. A Raspberry Pi Pico on this header can read and write the whole chip without taking the board out. For the pinout, wiring and orientation, see [SPIROM1 header in section 4](04-bios-console-redirection.md#spirom1-header).
+
+## Internal USB 3 header
+
+The blue internal USB 3 header sits very close to the front module cage. To use it, I recommend a right-angle adapter cable for a USB 3 header. I found mine on Amazon as "Motherboard header to USB 3.0 dual ports Left angled" and paid about $10. The motherboard header is keyed toward the CPU, so the angled plug routes the cable along the edge of the module cage instead of straight up. This also keeps the USB cables clear of the PCIe extension cable that runs to the rear NIC. Check that the plug turns the cable sideways before you buy. A USB 3.2 stick on the header linked at SuperSpeed 5 Gbps and read 126 MB/s with `dd`, against 35 MB/s for a USB 2 stick.
+
+<a href="../images/eg6000-usb3-knockouts.jpg"><img src="../images/eg6000-usb3-knockouts.jpg" width="400" alt="Inside the EG 6000 near the rear panel. A right-angle plug on the JUSB1 header next to the front module cage feeds two cables that loop over the right-angle adapter to two USB 3 ports mounted in rear knockouts. The middle knockout, shaped for a serial or VGA connector, is still covered."></a>
+
+The right-angle USB 3 cable in the EG 6000, at the rear right as seen from the front, just below the rear PCIe slot. The PCIe card is removed for the photo. The plug on `JUSB1` turns the cable sideways, and its two ports sit in the outer rear knockouts. The middle knockout is still covered. Click the photo for full size.
+
+To bring the J18 serial, VGA1 or USB 3 headers outside the case, use one of the three covered knockouts on the rear panel, see [section 1](01-hardware.md#the-unit).
+
 ## VGA1: 2x6 header, pin 8 removed as the key
 
 I didn't test this header, and once the BIOS is on the serial console you don't need it. The board reportedly has no onboard video without Lanner's optional OPMA card, which claims to add IPMI remote management and VGA.
