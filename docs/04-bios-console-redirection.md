@@ -83,7 +83,7 @@ The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming por
 | M570 | Pins 9 and 10 on the right |
 | AG 5900 | Pins 9 and 10 on the **left**, flipped from the EG 6000 |
 
-Before wiring, confirm the orientation with a multimeter in continuity mode. Pin 9 should beep to a screw hole, and pin 4 shouldn't.
+Optionally, confirm the orientation with a multimeter in continuity mode before wiring. Pin 9 should beep to a screw hole, and pin 4 shouldn't.
 
 On the EG 6000, AG 5900 and M370, the Pico's 3V3 pin powered the chip with the CMOS battery out, at `spispeed=4M`. If flashrom finds no chip, try `spispeed=1M` first.
 
