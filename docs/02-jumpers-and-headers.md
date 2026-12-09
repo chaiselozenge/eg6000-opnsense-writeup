@@ -62,6 +62,10 @@ The manual lists only 8 signals. Their order matches the common DTK pinout, so p
 |---|---|---|---|---|---|---|---|---|---|
 | Signal | DCD | DSR | RxD | RTS | TxD | CTS | DTR | RI | GND, inferred |
 
+## SPIROM1: BIOS flash header, 2x5
+
+Lanner's factory programming port for the BIOS flash chip. A Raspberry Pi Pico on this header can read and write the whole chip without taking the board out. For the pinout, wiring and orientation, see [SPIROM1 header in section 4](04-bios-console-redirection.md#spirom1-header).
+
 ## VGA1: 2x6 header, pin 8 removed as the key
 
 I didn't test this header, and once the BIOS is on the serial console you don't need it. The board reportedly has no onboard video without Lanner's optional OPMA card, which claims to add IPMI remote management and VGA.
