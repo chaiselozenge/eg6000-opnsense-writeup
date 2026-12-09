@@ -65,8 +65,8 @@ You'll need a Phillips screwdriver, a CR2032 coin cell, compressed air or a soft
 8. [Status LED as a WAN indicator](docs/08-status-led.md)
 9. [Fans](docs/09-fans.md)
 10. [LAN bypass relays](docs/10-lan-bypass.md)
-11. [Intel X550-T2](docs/11-x550.md): tested at 2.5 Gb/s
-12. [The Nomadix AG 5900](docs/12-ag5900.md): includes the J3 reset jumper and where its reset switch is wired
+11. [Intel X550-T2](docs/11-x550.md)
+12. [The Nomadix AG 5900](docs/12-ag5900.md)
 13. [The WatchGuard Firebox M570](docs/13-m570.md)
 14. [The WatchGuard Firebox M370](docs/14-m370.md)
 15. [Coffee Lake CPUs with CoffeeTime](docs/15-coffeetime.md): running an i3-8100 on a patched BIOS
