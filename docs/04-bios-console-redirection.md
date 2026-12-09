@@ -79,7 +79,7 @@ The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming por
 | Box | Seen from the front of the case |
 |---|---|
 | EG 6000 | Pins 9 and 10 on the right |
-| M370 | Same layout as the EG 6000 |
+| M370 | Pins 9 and 10 on the right |
 | M570 | Pins 9 and 10 on the right |
 | AG 5900 | Pins 9 and 10 on the left, flipped from the EG 6000 |
 
