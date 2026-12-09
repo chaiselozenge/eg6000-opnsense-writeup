@@ -89,6 +89,10 @@ The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming por
 
 Optionally, confirm the orientation with a multimeter in continuity mode before wiring. Pin 9 should beep to a screw hole, and pin 4 shouldn't.
 
+<a href="../images/pico-spirom1-wiring.jpg"><img src="../images/pico-spirom1-wiring.jpg" width="800" alt="Wiring diagram. Left: the underside of a Raspberry Pi Pico with the USB port at the top, with pins 2 (GP1, CS, orange), 3 (GND, black), 4 (GP2, CLK, yellow), 5 (GP3, MOSI, blue) and 6 (GP4, MISO, green) marked on the right-hand row and pin 36 (3V3 OUT, red) on the left-hand row. Right: the SPIROM1 header as seen from the front of an EG 6000, M370 or M570, with pins 9 and 10 on the right; pin 3 CS, 4 3.3 V, 5 MISO, 8 CLK, 9 GND and 10 MOSI in the matching colors, and pins 1, 2, 6 and 7 left unconnected."></a>
+
+*Pico to `SPIROM1` wiring. The photo shows the Pico's underside, where the pin names are printed, with the USB port at the top. Each color matches a wire: red 3.3 V, black GND, orange CS, yellow CLK, blue MOSI (Pico out) and green MISO (Pico in). The header is drawn as on the EG 6000, M370 and M570. On the AG 5900, the same pin numbers apply, but pins 9 and 10 are on the left.*
+
 On the EG 6000, AG 5900 and M370, the Pico's 3V3 pin powered the chip with the CMOS battery out, at `spispeed=4M`. If flashrom finds no chip, try `spispeed=1M` first.
 
 ## Programmer route: patch the setting
