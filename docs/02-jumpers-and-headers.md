@@ -72,7 +72,7 @@ The blue internal USB 3 header sits very close to the front module cage. To use 
 
 <a href="../images/eg6000-usb3-knockouts.jpg"><img src="../images/eg6000-usb3-knockouts.jpg" width="400" alt="Inside the EG 6000 near the rear panel. A right-angle plug on the JUSB1 header next to the front module cage feeds two cables that loop over the right-angle adapter to two USB 3 ports mounted in rear knockouts. The middle knockout, shaped for a serial or VGA connector, is still covered."></a>
 
-The right-angle USB 3 cable in the EG 6000. The plug on `JUSB1` turns the cable sideways, and its two ports sit in the outer rear knockouts. The middle knockout is still covered. Click the photo for full size.
+The right-angle USB 3 cable in the EG 6000, at the rear right as seen from the front, just below the rear PCIe slot. The PCIe card is removed for the photo. The plug on `JUSB1` turns the cable sideways, and its two ports sit in the outer rear knockouts. The middle knockout is still covered. Click the photo for full size.
 
 To bring the J18 serial, VGA1 or USB 3 headers outside the case, use one of the three covered knockouts on the rear panel, see [section 1](01-hardware.md#the-unit).
 
