@@ -66,6 +66,10 @@ The manual lists only 8 signals. Their order matches the common DTK pinout, so p
 
 Lanner's factory programming port for the BIOS flash chip. A Raspberry Pi Pico on this header can read and write the whole chip without taking the board out. For the pinout, wiring and orientation, see [SPIROM1 header in section 4](04-bios-console-redirection.md#spirom1-header).
 
+## Internal USB 3 header
+
+The blue internal USB 3 header sits very close to the front module cage. To use it, I recommend a right-angle adapter cable for a USB 3 header. I found mine on Amazon as "Motherboard header to USB 3.0 dual ports Left angled" and paid about $10. The motherboard header is keyed toward the CPU, so the angled plug routes the cable along the edge of the module cage instead of straight up. This also keeps the USB cables clear of the PCIe extension cable that runs to the rear NIC. Check that the plug turns the cable sideways before you buy. A USB 3.2 stick on the header linked at SuperSpeed 5 Gbps and read 126 MB/s with `dd`, against 35 MB/s for a USB 2 stick.
+
 ## VGA1: 2x6 header, pin 8 removed as the key
 
 I didn't test this header, and once the BIOS is on the serial console you don't need it. The board reportedly has no onboard video without Lanner's optional OPMA card, which claims to add IPMI remote management and VGA.

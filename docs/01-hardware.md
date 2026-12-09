@@ -24,9 +24,7 @@ You only use these when repeating the hardware checks discussed on this page:
 
 <a href="../images/eg6000-inside-labeled.jpg"><img src="../images/eg6000-inside-labeled.jpg" width="400" alt="Inside the EG 6000 with the lid off, labeled: IPMI module slot, LAN magnetics, SATA ports, mSATA slot, the non-functional and functional PCIe x8 slots, empty relay footprints, the USB header, the right-angle adapter and the rear PCIe opening."></a>
 
-Inside the second EG 6000. The OEM plastic fan shroud is removed for this photo. The relay footprints next to the SFP ports are empty, and the bypass controller doesn't answer, so this unit has no bypass. The first EG 6000 has the relays fitted, and its bypass controller answers. See [section 10](10-lan-bypass.md). The blue internal USB header is USB 3. Click the photo for full size, or see the [unlabeled photo](../images/eg6000-inside.jpg).
-
-**The internal USB 3 header sits very close to the front module cage.** To use it, I recommend a right-angle adapter cable for a USB 3 header. I found mine on Amazon as "Motherboard header to USB 3.0 dual ports Left angled" and paid about $10. The motherboard header is keyed toward the CPU, so the angled plug routes the cable along the edge of the module cage instead of straight up. This also keeps the USB cables clear of the PCIe extension cable that runs to the rear NIC. Check that the plug turns the cable sideways before you buy. A USB 3.2 stick on the header linked at SuperSpeed 5 Gbps and read 126 MB/s with `dd`, against 35 MB/s for a USB 2 stick.
+Inside the second EG 6000. The OEM plastic fan shroud is removed for this photo. The relay footprints next to the SFP ports are empty, and the bypass controller doesn't answer, so this unit has no bypass. The first EG 6000 has the relays fitted, and its bypass controller answers. See [section 10](10-lan-bypass.md). The blue internal USB header is USB 3, see [section 2](02-jumpers-and-headers.md#internal-usb-3-header). Click the photo for full size, or see the [unlabeled photo](../images/eg6000-inside.jpg).
 
 ## Microcode in the stock BIOS
 
