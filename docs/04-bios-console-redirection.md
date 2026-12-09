@@ -81,7 +81,7 @@ The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming por
 | EG 6000 | Pins 9 and 10 on the right |
 | M370 | Pins 9 and 10 on the right |
 | M570 | Pins 9 and 10 on the right |
-| AG 5900 | Pins 9 and 10 on the left, flipped from the EG 6000 |
+| AG 5900 | Pins 9 and 10 on the **left**, flipped from the EG 6000 |
 
 Before wiring, confirm the orientation with a multimeter in continuity mode. Pin 9 should beep to a screw hole, and pin 4 shouldn't.
 
