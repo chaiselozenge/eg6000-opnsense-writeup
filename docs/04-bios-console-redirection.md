@@ -55,7 +55,7 @@ To find the Pico's pins, hold it component side up with the USB connector at the
 
 ### SPIROM1 header
 
-The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming port. It reaches the flash chip without a clip and without taking the board out. The EG 6000, AG 5900 and M370 all have it. The pinout comes from Lanner's FW-8759 manual, which uses the same header, and matches all three boxes.
+The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming port. It reaches the flash chip without a clip and without taking the board out. The EG 6000, AG 5900, M370 and M570 all have it. The pinout comes from Lanner's FW-8759 manual, which uses the same header, and matches the EG 6000, AG 5900 and M370, the three boxes I read through it.
 
 | Pin | Signal | Pin | Signal |
 |---|---|---|---|
@@ -80,11 +80,12 @@ The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming por
 |---|---|
 | EG 6000 | Pins 9 and 10 on the right |
 | M370 | Same layout as the EG 6000 |
+| M570 | Pins 9 and 10 on the right |
 | AG 5900 | Pins 9 and 10 on the left, flipped from the EG 6000 |
 
 Before wiring, confirm the orientation with a multimeter in continuity mode. Pin 9 should beep to a screw hole, and pin 4 shouldn't.
 
-On all three boxes, the Pico's 3V3 pin powered the chip with the CMOS battery out, at `spispeed=4M`. If flashrom finds no chip, try `spispeed=1M` first.
+On the EG 6000, AG 5900 and M370, the Pico's 3V3 pin powered the chip with the CMOS battery out, at `spispeed=4M`. If flashrom finds no chip, try `spispeed=1M` first.
 
 ## Programmer route: patch the setting
 
