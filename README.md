@@ -71,8 +71,8 @@ You'll need a Phillips screwdriver, a CR2032 coin cell, compressed air or a soft
 14. [The WatchGuard Firebox M370](docs/14-m370.md)
 15. [Coffee Lake CPUs with CoffeeTime](docs/15-coffeetime.md): running an i3-8100 on a patched BIOS
 16. [coreboot on the AG 5900](docs/16-coreboot-ag5900.md): an open-source BIOS replacement, with turbo
-17. [The WatchGuard Firebox M470](docs/17-m470.md): first look, from Setup and the stock firmware
 17. [coreboot on the EG 6000](docs/17-coreboot-eg6000.md): the same for the EG 6000, on Intel's FSP
+18. [The WatchGuard Firebox M470](docs/18-m470.md): first look, from Setup and the stock firmware
 
 ## Credits and licenses
 
