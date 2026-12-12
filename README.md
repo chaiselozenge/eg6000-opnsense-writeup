@@ -20,6 +20,7 @@ In my opinion, these are the picks on this Lanner platform. Prices are what I pa
 |---|---|---|---|
 | Nomadix EG 6000 | About $100 | DDR4 C236 | More than 1 Gb/s, with a standard PCIe NIC |
 | WatchGuard Firebox M570 | About $150 | DDR4 C236 | More than 1 Gb/s, with a Lanner front module |
+| WatchGuard Firebox M470 | About $100 | DDR4 C236 | The same as the M570. No practical difference so far, so it's the better buy when it costs less. |
 | WatchGuard Firebox M370 | About $100 | DDR4 C236 | 1 Gb/s at a low price. It has no expansion. |
 | Nomadix AG 5900 | About $50 | DDR3 C226 | The cheapest start at 1 Gb/s, with room to add a front module later |
 
@@ -72,6 +73,7 @@ You'll need a Phillips screwdriver, a CR2032 coin cell, compressed air or a soft
 15. [Coffee Lake CPUs with CoffeeTime](docs/15-coffeetime.md): running an i3-8100 on a patched BIOS
 16. [coreboot on the AG 5900](docs/16-coreboot-ag5900.md): an open-source BIOS replacement, with turbo
 17. [coreboot on the EG 6000](docs/17-coreboot-eg6000.md): the same for the EG 6000, on Intel's FSP
+18. [The WatchGuard Firebox M470](docs/18-m470.md)
 
 ## Credits and licenses
 
