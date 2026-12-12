@@ -26,7 +26,7 @@ J2 and J3 set how the CPU's 16 PCIe lanes are split. No BIOS setting is involved
 | 1-2 | 2-3 | Invalid | The module shows 4 ports. |
 | 1-2 | 1-2 | x16 to the vertical slot only | The front bay is dead. |
 
-The split only matters for modules with two controllers and no switch, like the ISM802A. A module with one x8 link, such as the IXM407A or the switch-based IXM405, works on either setting but gets its full x8 only with J3 on 1-2. With J3 on 2-3 it links at x4. See [section 3](03-pcie-and-nics.md).
+The split only matters for modules with two controllers and no switch, like the ISM802A. A module with one x8 link, such as the IXM407A or the switch-based IXM405, gets its full x8 only with J3 on 1-2. With J3 on 2-3 the IXM405 still shows all 4 ports but links at x4. The IXM407A should behave the same, but I haven't tested it on 2-3. See [section 3](03-pcie-and-nics.md).
 
 ## Fan headers: Fan1 to Fan4, 5-pin
 
