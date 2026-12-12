@@ -82,6 +82,24 @@ To bring the J18 serial, VGA1 or USB 3 headers outside the case, use one of the 
 
 I didn't test this header, and once the BIOS is on the serial console you don't need it. The board reportedly has no onboard video without Lanner's optional OPMA card, which claims to add IPMI remote management and VGA.
 
+## JTPM1: TPM header, 2x6
+
+`JTPM1` sits just in front of the CPU heatsink, next to the board's model label. Pin 1 is at the bottom left, marked with a triangle. The manual doesn't mention it, and Nomadix shipped the EG 6000 without a module.
+
+Lanner's own **IAC-TPM01** module fits it. Mine came out of a Cisco vEdge 5000, another Lanner-built box. It carries an Infineon SLB9660, a TPM 1.2 on the LPC bus. Line up the module's square pad, pin 1, with the triangle on the board. It's a 2x6 header, not the common 14-pin or 20-pin PC TPM header, so generic TPM modules won't fit.
+
+On the stock BIOS, OPNsense finds it as soon as the driver is loaded:
+
+```
+kldload tpm
+```
+
+```
+dmesg | grep -i tpm
+```
+
+`dmesg` shows `tpm0: <Trusted Platform Module> iomem 0xfed40000-0xfed44fff on acpi0` and `tpm: device 0x001a15d1`, which is Infineon's vendor ID with the SLB9660's device ID, and `/dev/tpm` appears. FreeBSD warns that the `tpm` driver is Giant locked and may be removed before FreeBSD 16.0. Nothing in OPNsense uses the TPM, so for a firewall it's a curiosity rather than a feature.
+
 ## Front panel
 
 | Control | Behavior |
