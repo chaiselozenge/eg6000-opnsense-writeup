@@ -26,7 +26,7 @@ J2 and J3 set how the CPU's 16 PCIe lanes are split. No BIOS setting is involved
 | 1-2 | 2-3 | Invalid | The module shows 4 ports. |
 | 1-2 | 1-2 | x16 to the vertical slot only | The front bay is dead. |
 
-The split only matters for modules with two controllers and no switch, like the ISM802A. A module with one x8 link, such as the IXM407A or the switch-based IXM405, gets its full x8 only with J3 on 1-2. With J3 on 2-3 the IXM405 still shows all 4 ports but links at x4. The IXM407A should behave the same, but I haven't tested it on 2-3. See [section 3](03-pcie-and-nics.md).
+The split only matters for modules with two controllers and no switch, like the ISM802A. A module with one x8 link, such as the IXM407A or the switch-based IXM405, gets its full x8 only with J3 on 1-2. With J3 on 2-3 the IXM405 still shows all 4 ports but links at x4. The IXM407A should behave the same, but it's untested on 2-3. See [section 3](03-pcie-and-nics.md).
 
 ## Fan headers: Fan1 to Fan4, 5-pin
 
@@ -84,9 +84,9 @@ I didn't test this header, and once the BIOS is on the serial console you don't 
 
 ## JTPM1: TPM header, 2x6
 
-`JTPM1` sits just in front of the CPU heatsink, next to the board's model label. Pin 1 is at the bottom left, marked with a triangle. My units came without a module fitted.
+`JTPM1` sits just in front of the CPU heatsink, next to the board's model label. Pin 1 is at the bottom left, marked with a triangle. The tested units came without a module fitted.
 
-Lanner's own **IAC-TPM01** module fits it. Mine came out of a Cisco vEdge 5000, another Lanner-built box. It carries an Infineon SLB9660, a TPM 1.2 on the LPC bus. Line up the module's square pad, pin 1, with the triangle on the board. It's a 2x6 header, not the common 14-pin or 20-pin PC TPM header, so generic TPM modules won't fit.
+Lanner's own **IAC-TPM01** module fits it. The tested module came out of a Cisco vEdge 5000, another Lanner-built box. It carries an Infineon SLB9660, a TPM 1.2 on the LPC bus. Line up the module's square pad, pin 1, with the triangle on the board. It's a 2x6 header, not the common 14-pin or 20-pin PC TPM header, so generic TPM modules won't fit.
 
 On the stock BIOS, OPNsense finds it as soon as the driver is loaded:
 
