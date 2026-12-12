@@ -98,7 +98,7 @@ kldload tpm
 dmesg | grep -i tpm
 ```
 
-`dmesg` shows `tpm0: <Trusted Platform Module> iomem 0xfed40000-0xfed44fff on acpi0` and `tpm: device 0x001a15d1`, which is Infineon's vendor ID with the SLB9660's device ID, and `/dev/tpm` appears. FreeBSD warns that the `tpm` driver is Giant locked and may be removed before FreeBSD 16.0. Nothing in OPNsense uses the TPM, so for a firewall it's a curiosity rather than a feature.
+`dmesg` shows `tpm0: <Trusted Platform Module> iomem 0xfed40000-0xfed44fff on acpi0` and `tpm: device 0x001a15d1`, which is Infineon's vendor ID with the SLB9660's device ID, and `/dev/tpm` appears. Nothing in OPNsense uses the TPM, so for a firewall it's a curiosity rather than a feature.
 
 ## Front panel
 
