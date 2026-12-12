@@ -84,7 +84,7 @@ I didn't test this header, and once the BIOS is on the serial console you don't 
 
 ## JTPM1: TPM header, 2x6
 
-`JTPM1` sits just in front of the CPU heatsink, next to the board's model label. Pin 1 is at the bottom left, marked with a triangle. The manual doesn't mention it, and Nomadix shipped the EG 6000 without a module.
+`JTPM1` sits just in front of the CPU heatsink, next to the board's model label. Pin 1 is at the bottom left, marked with a triangle. My units came without a module fitted.
 
 Lanner's own **IAC-TPM01** module fits it. Mine came out of a Cisco vEdge 5000, another Lanner-built box. It carries an Infineon SLB9660, a TPM 1.2 on the LPC bus. Line up the module's square pad, pin 1, with the triangle on the board. It's a 2x6 header, not the common 14-pin or 20-pin PC TPM header, so generic TPM modules won't fit.
 
