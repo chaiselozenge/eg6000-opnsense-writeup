@@ -5,7 +5,7 @@
 | Slot | Wired to | Notes |
 |---|---|---|
 | **Vertical x8 motherboard slot**, next to the BIOS battery | CPU root port 0:1:0 | Full x8 at PCIe Gen3. This is the best place for an add-in NIC. Because the slot is vertical, you need a PCIe extension cable. When tested, the ISM802A module using the extension cable shows only 4 ports here because this slot isn't split. |
-| **Front expansion bay** | CPU root ports 0:1:1 and 0:1:2 | Fed through the board's PCIe x8 motherboard edge using a right-angle adapter, an RC-87591 or an RC-75842 depending on the unit. An 8-port module needs J2 and J3 on 2-3. See [section 2](02-jumpers-and-headers.md). |
+| **Front expansion bay** | CPU root ports 0:1:1 and 0:1:2 | Fed through the board's PCIe x8 motherboard edge using a right-angle adapter, an RC-87591 or an RC-75842 depending on the unit. With J3 on 1-2, the factory setting, the bay gets one x8 link on 0:1:1. With J3 on 2-3 it gets two x4 links, 0:1:1 and 0:1:2. The ISM802A needs 2-3 to show all 8 ports. The IXM405 and IXM407A want 1-2 for the full x8. See [section 2](02-jumpers-and-headers.md). |
 | Horizontal x8-sized slot, behind the front ports | Nothing | **Dead on this unit.** No jumper combination wakes it, and all 20 chipset root ports are enabled in Setup. The lanes, clock or switch probably weren't fitted on the Nomadix board. |
 | Platform Controller Hub (PCH) | 8 × x1 links | One link for each onboard i210 port, plus one spare. |
 
@@ -13,7 +13,7 @@
 
 I used it for testing, as I don't need extra 1GBe ports. If you do, here's what to expect.
 
-The ISM802A has 8 × 1 GbE SFP ports on two Intel i350 controllers. It has a standard x8 edge connector. It needs J2 and J3 on 2-3 (default) to show all 8 ports. See [section 2](02-jumpers-and-headers.md).
+The ISM802A has 8 × 1 GbE SFP ports on two Intel i350 controllers. It has a standard x8 edge connector. It needs J2 and J3 on 2-3 to show all 8 ports. J3 ships on 1-2, so move it. See [section 2](02-jumpers-and-headers.md).
 
 With the module fitted, Setup shows root port 0:1:1 at **x4 Gen2**. That's the i350's maximum, so the module runs at full speed.
 
@@ -26,6 +26,26 @@ The IXM407A has 4 × 10 GbE SFP+ ports on one Intel X710 controller.
 On the EG 6000 with a RC-75842 adapter, `pciconf -lc ixl0` shows `link x8(x8) speed 8.0(8.0)`, so it runs at the X710's full x8 PCIe 3.0. It uses the `ixl` driver, so its ports are `ixl0`–`ixl3` and the onboard ports keep their `igb0`–`igb7` names.
 
 **TODO:** routing speed test. Route at full speed between two of the module's ports, and record throughput, CPU load and heat.
+
+## Front module: Lanner NCS2-IXM405A (tested)
+
+The IXM405 has 4 × 10 GbE SFP+ ports. Unlike the IXM407A, it carries two heatsinks: one over each of its two Intel 82599ES dual-port controllers. A PLX PEX 8724 PCIe Gen3 switch sits between the edge connector and the two controllers, so the module needs only one link from the host and doesn't depend on the lane split.
+
+| J3 | Link | Result |
+|---|---|---|
+| 1-2, the factory setting | `pci0:0:1:1` at `x8(x8) speed 8.0(8.0)` | All 4 ports. **Use this setting.** |
+| 2-3 | `pci0:0:1:2` at `x4(x4) speed 8.0(8.0)`; 0:1:1 has no link | All 4 ports, but the host link tops out around 31 Gbps, less than the four ports can carry. |
+
+It uses the `ix` driver, so its ports are `ix0`–`ix3` and the onboard ports keep their `igb0`–`igb7` names. `pciconf -lv` lists the PLX switch as `pcib` bridges and each controller as "82599ES 10-Gigabit SFI/SFP+ Network Connection". If an X550 is also fitted, both use `ix`, so check the order before assigning interfaces.
+
+To check the link and the port count:
+
+```
+pciconf -lc pci0:0:1:1 | grep link
+pciconf -l | grep -c ix
+```
+
+**TODO:** routing speed test, as for the IXM407A.
 
 ## NIC numbering under OPNsense
 
