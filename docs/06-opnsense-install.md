@@ -22,7 +22,7 @@ This section covers only what's specific to the EG 6000. For the general procedu
    - With BIOS access, use **Boot Override** on the Save & Exit page in Setup.
    - Without BIOS access, the boot order is SATA, then mSATA, then USB. The box boots from any bootable disk before the USB key, so either remove the other disks, or wipe the target disk on another computer first. Here, the disk was wiped on a PC and formatted with no boot partition, then fitted. The installer partitions the disk itself.
 3. Log in as `installer`, and install to the target disk.
-   The installer offers UFS or ZFS. **TODO:** try a ZFS install on the 6000.
+   The installer offers UFS or ZFS.
 4. Remove the USB key and reboot.
 
 To check the install, run `opnsense-version`. `sysctl machdep.bootmethod` should return `BIOS`, which confirms a legacy boot.

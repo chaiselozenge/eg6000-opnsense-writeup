@@ -25,8 +25,6 @@ The IXM407A has 4 × 10 GbE SFP+ ports on one Intel X710 controller.
 
 On the EG 6000 with a RC-75842 adapter, `pciconf -lc ixl0` shows `link x8(x8) speed 8.0(8.0)`, so it runs at the X710's full x8 PCIe 3.0. It uses the `ixl` driver, so its ports are `ixl0`–`ixl3` and the onboard ports keep their `igb0`–`igb7` names.
 
-**TODO:** routing speed test. Route at full speed between two of the module's ports, and record throughput, CPU load and heat.
-
 ## Front module: Lanner NCS2-IXM405A (tested)
 
 The IXM405 has 4 × 10 GbE SFP+ ports. Unlike the IXM407A, it carries two heatsinks: one over each of its two Intel 82599ES dual-port controllers. A PLX PEX 8724 PCIe Gen3 switch sits between the edge connector and the two controllers, so the module needs only one link from the host and doesn't depend on the lane split.
@@ -44,8 +42,6 @@ To check the link and the port count:
 pciconf -lc pci0:0:1:1 | grep link
 pciconf -l | grep -c ix
 ```
-
-**TODO:** routing speed test, as for the IXM407A.
 
 ## NIC numbering under OPNsense
 
