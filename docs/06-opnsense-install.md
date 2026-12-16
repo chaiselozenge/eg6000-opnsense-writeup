@@ -20,7 +20,7 @@ This section covers only what's specific to the EG 6000. For the general procedu
 1. Connect your console cable to the PMS port.
 2. Boot from the USB key.
    - With BIOS access, use **Boot Override** on the Save & Exit page in Setup.
-   - Without BIOS access, the boot order is SATA, then mSATA, then USB. The box boots from any bootable disk before the USB key, so either remove the other disks, or wipe the target disk on another computer first. I wiped the disk on a PC and formatted it with no boot partition, then fitted it. The installer partitions the disk itself.
+   - Without BIOS access, the boot order is SATA, then mSATA, then USB. The box boots from any bootable disk before the USB key, so either remove the other disks, or wipe the target disk on another computer first. Here, the disk was wiped on a PC and formatted with no boot partition, then fitted. The installer partitions the disk itself.
 3. Log in as `installer`, and install to the target disk.
    The installer offers UFS or ZFS. **TODO:** try a ZFS install on the 6000.
 4. Remove the USB key and reboot.
@@ -29,7 +29,7 @@ To check the install, run `opnsense-version`. `sysctl machdep.bootmethod` should
 
 ## First boot
 
-1. Assign interfaces from the console with option 1. I use `igb0` for WAN. If you plan to fit a front module whose ports use the `igb` driver, such as the i350-based ISM802A, fit it before this step. See [section 3](03-pcie-and-nics.md).
+1. Assign interfaces from the console with option 1. This build uses `igb0` for WAN. If you plan to fit a front module whose ports use the `igb` driver, such as the i350-based ISM802A, fit it before this step. See [section 3](03-pcie-and-nics.md).
 2. Set the LAN address with option 2. A fresh install uses 192.168.1.1. The official [Initial Installation & Configuration](https://docs.opnsense.org/manual/install.html) guide covers the console menu, interface assignment and the setup wizard in detail.
 3. Update to the latest version under **System > Firmware > Updates**, or from the console with option 12.
 
@@ -58,4 +58,4 @@ With OPNsense running, these pages get the rest of the box working:
 | [LAN bypass relays](10-lan-bypass.md) | Confirms the onboard bypass relays are off | Base-system commands only, read-only |
 | [Intel X550-T2](11-x550.md) | Adds two 10 GbE ports in the vertical slot | A PCIe extension cable |
 
-> **Note:** A full OPNsense reboot takes about 90 seconds, from link down to link up. I measured this with AdGuard Home, Suricata, NUT and the other plugins in the build loaded.
+> **Note:** A full OPNsense reboot takes about 90 seconds, from link down to link up. Measured with AdGuard Home, Suricata, NUT and the other plugins in the build loaded.

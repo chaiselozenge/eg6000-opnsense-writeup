@@ -11,7 +11,7 @@
 
 ## Front module: Lanner NCS2-ISM802A (tested)
 
-I used it for testing, as I don't need extra 1GBe ports. If you do, here's what to expect.
+It served for testing only, since this build doesn't need extra 1GBe ports. If you do, here's what to expect.
 
 The ISM802A has 8 × 1 GbE SFP ports on two Intel i350 controllers. It has a standard x8 edge connector. It needs J2 and J3 on 2-3 to show all 8 ports. J3 ships on 1-2, so move it. See [section 2](02-jumpers-and-headers.md).
 

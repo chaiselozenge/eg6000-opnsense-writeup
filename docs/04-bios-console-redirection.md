@@ -2,7 +2,7 @@
 
 Nomadix ships the EG 6000 with BIOS console redirection turned off. The front RJ45 port labeled "PMS" is wired to COM1, so it shows OPNsense boot during installation and while running, but never POST or BIOS Setup. It's reported there's no onboard video without Lanner's optional OPMA card, so the BIOS is unreachable.
 
-To regain access, you can change the stored "Console Redirection" setting from off to on. I tested this first on an expendable [Nomadix AG 5900](12-ag5900.md#bios-console-redirection-patch), then did the same procedure on the EG 6000. Both boards now show POST and Aptio Setup on the RJ45 console at 115200 8N1.
+To regain access, you can change the stored "Console Redirection" setting from off to on. This was tested first on an expendable [Nomadix AG 5900](12-ag5900.md#bios-console-redirection-patch), then the same procedure was done on the EG 6000. Both boards now show POST and Aptio Setup on the RJ45 console at 115200 8N1.
 
 There are two ways to change the setting:
 
@@ -11,7 +11,7 @@ There are two ways to change the setting:
 | [External programmer](#programmer-route-patch-the-setting) | A Raspberry Pi Pico, a test clip, and access to the chip under the motherboard or using the `SPIROM1` header. A bad write can always be undone. | The AG 5900 and an EG 6000 |
 | [AMI's flash tool from Windows PE](#alternative-amis-flash-tool-from-windows-pe) | A Windows PC and a USB stick. The board stays in the chassis. Without a programmer, a bad write might not be recoverable. | EG 6000 |
 
-I recommend the programmer route as it's cheap insurance to a full recovery.
+The programmer route is recommended, as it's cheap insurance for a full recovery.
 
 ## Prerequisites
 
@@ -21,13 +21,13 @@ I recommend the programmer route as it's cheap insurance to a full recovery.
   - A Raspberry Pi Pico (RP2040) with headers. The Pico runs at 3.3 V. The common CH341A programmer drives about 5 V on its data lines, which can damage a 3.3 V chip.
   - A SOIC-8 test clip with a DIP-8 adapter board. You only need it to connect to the chip itself, which is under the board. The `SPIROM1` header on top of the board needs only the jumper wires.
   - 6 female-to-female Dupont jumper wires.
-- **Pico firmware:** [pico-serprog](https://github.com/stacksmashing/pico-serprog). I built commit `7f4c4b7` from source, because the project publishes no release binary.
-- **A host computer for flashrom.** I used another OPNsense box running FreeBSD 15.1 with flashrom 1.6.0.
+- **Pico firmware:** [pico-serprog](https://github.com/stacksmashing/pico-serprog). Commit `7f4c4b7` was built from source, because the project publishes no release binary.
+- **A host computer for flashrom.** This used another OPNsense box running FreeBSD 15.1 with flashrom 1.6.0.
 - **Analysis tools:** [UEFIExtract](https://github.com/LongSoft/UEFITool) and [IFRExtractor-RS](https://github.com/LongSoft/IFRExtractor-RS), both built from source.
 
 ## What didn't work
 
-These are the approaches I tried first, so you can skip them:
+These approaches were tried first and didn't work, so you can skip them:
 
 | Approach | Result |
 |---|---|
@@ -36,7 +36,7 @@ These are the approaches I tried first, so you can skip them:
 | AMI SCE and SCEWIN from Windows PE | Intel's and SECO's AMISCE builds are locked to their own boards. MSI's SCEWIN 5.05 runs, then stops with `ERROR:4 - Retrieving HII Database / BIOS not compatible`. Nomadix's BIOS doesn't expose its Setup database to AMI's tools. |
 | A 2014 AFUWIN from Windows PE | Fails silently. Use the current 5.x AFUWINx64 described below. |
 | AFUDOS 5.07.01 on FreeDOS | Stops with `46 - Error: Problem getting flash information`. |
-| IPMI and VGA card in the OPMA slot | Untested. If anyone can confirm this works, let me know. |
+| IPMI and VGA card in the OPMA slot | Untested. Confirmation that this works is welcome. |
 
 ## Wiring: Pico to the flash chip
 
@@ -55,7 +55,7 @@ To find the Pico's pins, hold it component side up with the USB connector at the
 
 ### SPIROM1 header
 
-The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming port. It reaches the flash chip without a clip and without taking the board out. The EG 6000, AG 5900, M370 and M570 all have it. The pinout comes from Lanner's FW-8759 manual, which uses the same header, and matches the EG 6000, AG 5900 and M370, the three boxes I read through it.
+The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming port. It reaches the flash chip without a clip and without taking the board out. The EG 6000, AG 5900, M370 and M570 all have it. The pinout comes from Lanner's FW-8759 manual, which uses the same header, and matches the EG 6000, AG 5900 and M370, the three boxes read through it.
 
 | Pin | Signal | Pin | Signal |
 |---|---|---|---|
@@ -134,15 +134,15 @@ To undo the patch, write the original dump back in the same way.
 
 This route changes the same setting without a programmer and without taking the board out. A Windows PE USB stick boots the box, runs AMI's AFU tool from a script, and powers off. There's no display during any of this, so the stick writes a log that you read on the PC afterwards. The first boot saves a copy of the BIOS. You patch the copy on the PC, and a second boot writes back only the settings area. Use at your own risk. There's no warranty support here. Buy the programmer and cables, stick them in a drawer, and then try this option. 
 
-> **Warning:** I tested this route on one unit, an EG 6000 that was bone stock, with console access locked. Without a programmer, a write that goes wrong might leave the board unable to start. Keep the programmer route in mind as your recovery plan before you start.
+> **Warning:** This route is tested on one unit, an EG 6000 that was bone stock, with console access locked. Without a programmer, a write that goes wrong might leave the board unable to start. Keep the programmer route in mind as your recovery plan before you start.
 
 > **Warning:** Only ever write back your own unit's patched dump. Never use AFU's `/X` option, which skips the ROM ID check, and never use another unit's dump or another vendor's BIOS file. That includes the modded WatchGuard BIOS and its USB BIOS flasher from the [pfSense on Watchguard M370](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370) thread. They're built for the WatchGuard boards, not the Nomadix ones.
 
 ### Prerequisites
 
 - **A Windows PC** with the Windows ADK and its Windows PE add-on installed. Run every PC step in the **Deployment and Imaging Tools Environment** window, opened with **Run as administrator**. The `edit` command used below comes with recent Windows builds. A tool like Claude managed this task nicely.
-- **AMI's AFU for Windows, version 5.x:** I used `AFUWINx64.exe` 5.17.01.0160 with its driver `amigendrv64.sys`, from AMI's `Aptio_V_AMI_Firmware_Update_Utility.zip`, in the `afu\afuwin\64\AfuWin64.zip` archive inside it. Older AFU builds fail on this BIOS. See [What didn't work](#what-didnt-work).
-- **A USB stick of 1 to 32 GB** that you're willing to erase. Several of the sticks I tried silently corrupted large files, so the steps below add a check for the copy.
+- **AMI's AFU for Windows, version 5.x:** Tested with `AFUWINx64.exe` 5.17.01.0160 with its driver `amigendrv64.sys`, from AMI's `Aptio_V_AMI_Firmware_Update_Utility.zip`, in the `afu\afuwin\64\AfuWin64.zip` archive inside it. Older AFU builds fail on this BIOS. See [What didn't work](#what-didnt-work).
+- **A USB stick of 1 to 32 GB** that you're willing to erase. Several of the sticks tried silently corrupted large files, so the steps below add a check for the copy.
 - **No bootable disk in the box while the stick runs.** Take any bootable media out for both boots. The EG 6000 tries SATA and mSATA before USB, and you can't pick a boot device without console redirection.
 - **Analysis tools** to find the setting in the dump: [UEFIExtract](https://github.com/LongSoft/UEFITool), as in the programmer route. Also [IFRExtractor-RS](https://github.com/LongSoft/IFRExtractor-RS).
 - **A hex editor** to change bytes in the dump, such as [HxD](https://mh-nexus.de/en/hxd/).
@@ -303,7 +303,7 @@ For reference, these were the offsets in `eg.rom` on the EG 6000 tested:
 
 **Flash chip:** Winbond W25Q128JVSQ, 16 MB, 3.3 V, 208-mil SOIC-8. It's chip **U12, on the underside of the board**, on the chipset side near R321, R325 and C259. An orange paint dot and a silkscreen triangle mark pin 1.
 
-The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming port. It works on the EG 6000, and the board doesn't need to come out of the chassis. A full 16 MB write through it also worked. I used the same wiring and settings as on the M370: the Pico at 4M, the CMOS battery out, and the Pico's 3V3 pin powering the chip. For the pinout and orientation, see [SPIROM1 header](#spirom1-header).
+The 2x5 `SPIROM1` header on top of the board is Lanner's factory programming port. It works on the EG 6000, and the board doesn't need to come out of the chassis. A full 16 MB write through it also worked, with the same wiring and settings as on the M370: the Pico at 4M, the CMOS battery out, and the Pico's 3V3 pin powering the chip. For the pinout and orientation, see [SPIROM1 header](#spirom1-header).
 
 | Item | Value |
 |---|---|
@@ -326,10 +326,10 @@ On the EG 6000, the patch changed these 4 bytes from `00` to `01`. They are that
 | `0xA21138` | Spare store, StdDefaults Setup |
 | `0xA22BD7` | Spare store, Setup |
 
-I left the "NVRAM external defaults" files untouched. The BIOS uses them only if NVRAM is wiped.
+The "NVRAM external defaults" files stay untouched. The BIOS uses them only if NVRAM is wiped.
 
 Image hashes aren't listed, because the NVRAM area holds settings for each unit, so the hash differs even on the same BIOS build. Use the board and BIOS rows above to compare builds, and compare your own two reads to check your dump.
 
 ## Why only one serial port
 
-Only one port can carry legacy redirection, so I left redirection off on the second port. On some Lanner boxes, the second COM port might be wired to front-panel hardware. Redirection there could garble that hardware, or a front-panel keypress could act as Esc or Del during POST.
+Only one port can carry legacy redirection, so redirection stays off on the second port. On some Lanner boxes, the second COM port might be wired to front-panel hardware. Redirection there could garble that hardware, or a front-panel keypress could act as Esc or Del during POST.

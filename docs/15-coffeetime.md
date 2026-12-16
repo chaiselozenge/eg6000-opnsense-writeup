@@ -2,7 +2,7 @@
 
 The stock EG 6000 BIOS only runs 6th and 7th gen CPUs. After patching it with CoffeeTime 0.99, the second EG 6000 boots an 8th gen Core i3-8100 and runs it stably. ECC still works, and the original Xeon E3-1240 v6 runs the same as before.
 
-CoffeeTime is a community tool that adds Coffee Lake support to 100-series and C230-series boards. It updates the Management Engine firmware and CPU microcode, and applies a few BIOS patches. I followed the [oldrigrevive.com LGA1151 Coffee Mod guide](https://oldrigrevive.com/lga-1151/coffee-mod-guide/). The guide is written for consumer boards, so this page covers what's different on the EG 6000.
+CoffeeTime is a community tool that adds Coffee Lake support to 100-series and C230-series boards. It updates the Management Engine firmware and CPU microcode, and applies a few BIOS patches. This build followed the [oldrigrevive.com LGA1151 Coffee Mod guide](https://oldrigrevive.com/lga-1151/coffee-mod-guide/). The guide is written for consumer boards, so this page covers what's different on the EG 6000.
 
 > **Warning:** This rewrites the whole flash chip, including the flash descriptor and the Management Engine. Use the programmer route only, never AMI's flash tool. Keep the original full-chip read. With it and the programmer, you can always go back to stock.
 
@@ -10,7 +10,7 @@ CoffeeTime is a community tool that adds Coffee Lake support to 100-series and C
 
 - **The programmer setup from [section 4](04-bios-console-redirection.md#prerequisites):** a Raspberry Pi Pico running pico-serprog, six jumper wires, and a flashrom host. Connect it to the `SPIROM1` header, as in [section 4](04-bios-console-redirection.md#spirom1-header). The board stays in the chassis.
 - **BIOS console redirection already on.** The EG 6000 has no video output, so without it, a failed boot shows nothing at all. See [section 4](04-bios-console-redirection.md).
-- **A Windows PC or virtual machine for CoffeeTime 0.99.** The guide suggests a spare PC or a VM, because antivirus software often flags the program. I didn't run into that.
+- **A Windows PC or virtual machine for CoffeeTime 0.99.** The guide suggests a spare PC or a VM, because antivirus software often flags the program. That didn't happen here.
 - **A B0 stepping Coffee Lake CPU,** CPUID `906EB`, 65 W or less. See [Which CPUs](#which-cpus).
 - **A Phillips screwdriver and fresh thermal paste** for the CPU swap.
 
@@ -18,7 +18,7 @@ CoffeeTime is a community tool that adds Coffee Lake support to 100-series and C
 
 Buy only B0 stepping parts, CPUID `906EB`. They work with this microcode set and need no pinmod. B0 parts include the i3-8100 SR3N5, i3-8100T SR3Y8, i3-9100 SRCZV and i3-9100T SRCZX. Check the S-spec on the CPU's lid against the guide's revision table before buying, because some models ship in more than one stepping. The i3-9100F, for example, exists as both B0 and U0.
 
-U0, P0 and R0 parts, which include the 6-core and 8-core chips and every Xeon E-2100 listed in the guide, need more microcode in the build and might need a pinmod. Lanner isn't in the guide's pinmod table. I haven't tried any of them.
+U0, P0 and R0 parts, which include the 6-core and 8-core chips and every Xeon E-2100 listed in the guide, need more microcode in the build and might need a pinmod. Lanner isn't in the guide's pinmod table. None of them is tested here.
 
 Stay at 65 W or less. The heatsink is passive.
 
