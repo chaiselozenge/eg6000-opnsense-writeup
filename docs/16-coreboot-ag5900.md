@@ -47,7 +47,7 @@ Checked under OPNsense after booting coreboot, with the stock CPU and memory: th
 
 ### Xeon E3-1220 v3
 
-The same coreboot image also runs a Xeon E3-1220 v3, swapped in for the Core i3-4330 with no rebuild. OPNsense sees all 4 cores, CPU frequency scaling works, and `coretemp` reads 27 to 28 °C at idle. The box draws about 28 W at the wall at idle. ECC works with the Xeon too: with the two TS256MLK72V3U modules, `dmidecode -t 16` reports `Single-bit ECC`.
+The same coreboot image also runs a Xeon E3-1220 v3, swapped in for the Core i3-4330 with no rebuild. OPNsense sees all 4 cores, CPU frequency scaling works, and `coretemp` reads 27 to 28 °C at idle (no load). The box draws about 28 W at the wall at idle (no load). ECC works with the Xeon too: with the two TS256MLK72V3U modules, `dmidecode -t 16` reports `Single-bit ECC`.
 
 ## What doesn't work, or isn't tested
 

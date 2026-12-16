@@ -14,10 +14,10 @@ To enter Setup, press **Esc** during POST.
 | CPU > Hyper-Threading, Active Cores, VMX | Enabled, All, Enabled | |
 | Power & Performance > SpeedStep | Enabled | Needed for CPU frequency scaling. |
 | Power & Performance > **Turbo Mode** | **Enabled** | Off from the factory. See the heat results in [section 1](01-hardware.md). |
-| Power & Performance > C states | Enabled | C1E is a separate item. I left it off on the first EG 6000, and the second shipped with it on. At idle it made no measurable difference: 21.2 W with C1E on and 21.1 W with it off. |
+| Power & Performance > C states | Enabled | C1E is a separate item. I left it off on the first EG 6000, and the second shipped with it on. At idle (no load) it made no measurable difference: 21.2 W with C1E on and 21.1 W with it off. |
 | Super IO > Serial Ports 1 and 2 | Enabled, at 3F8/IRQ4 and 2F8/IRQ3 | |
 | Super IO > **Parallel Port** | **Enabled**, at 378/IRQ5 | **Required for the LCD.** |
-| HW Monitor | At idle: system 34–35 °C, CPU 45 °C, fans about 3,400–3,500 RPM | |
+| HW Monitor | At idle (no load): system 34–35 °C, CPU 45 °C, fans about 3,400–3,500 RPM | |
 | Smart Fan > CPU Smart Fan Mode | Smart Fan Mode | The only other choice is Disabled. |
 | Console Redirection, COM1 | Enabled, VT100+, 115200 8N1, no flow control | Set by the flash patch. |
 | CSM Support | Enabled | The system boots in legacy mode. |

@@ -76,11 +76,11 @@ I measured the second EG 6000 at the wall with a Tapo P115 smart plug. It had an
 | State | Draw |
 |---|---|
 | Off, plugged in | 0.4 W |
-| Idle | 21.2 W |
-| Idle, with `hw.acpi.cpu.cx_lowest=Cmax` | 20.3 W |
+| Idle (no load) | 21.2 W |
+| Idle (no load), with `hw.acpi.cpu.cx_lowest=Cmax` | 20.3 W |
 | 8-thread `openssl speed` AES-256-GCM load | 72–73 W, steady |
 
-C1E made no measurable difference at idle. See [section 5](05-bios-settings.md).
+Idle (no load) means OPNsense running with no internet connection. C1E made no measurable difference at idle (no load). See [section 5](05-bios-settings.md).
 
 ## RAM
 
