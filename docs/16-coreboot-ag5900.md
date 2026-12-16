@@ -47,7 +47,7 @@ Checked under OPNsense after booting coreboot, with the stock CPU and memory: th
 
 ### Xeon E3-1220 v3
 
-The same coreboot image also runs a Xeon E3-1220 v3, swapped in for the Core i3-4330 with no rebuild. OPNsense sees all 4 cores, CPU frequency scaling works, and `coretemp` reads 27 to 28 °C at idle. The box draws about 28 W at the wall at idle.
+The same coreboot image also runs a Xeon E3-1220 v3, swapped in for the Core i3-4330 with no rebuild. OPNsense sees all 4 cores, CPU frequency scaling works, and `coretemp` reads 27 to 28 °C at idle. The box draws about 28 W at the wall at idle. ECC works with the Xeon too: with the two TS256MLK72V3U modules, `dmidecode -t 16` reports `Single-bit ECC`.
 
 ## What doesn't work, or isn't tested
 
@@ -57,7 +57,7 @@ No feature that works on the stock BIOS is known to fail under this build. These
 |---|---|
 | Setup menu | None. SeaBIOS has no settings menu, so the fan curve, power-after-outage and other choices are fixed when the image is built. Changing one means a rebuild and a reflash. |
 | ISM802A, 8 ports | Needs J1 set to x8 + x4 + x4. With the factory J1, only 4 ports show, the same as on the stock BIOS. |
-| ECC with the Xeon | Untested. ECC was checked with the Core i3-4330 only. |
+| Memory form factor in SMBIOS | Cosmetic. `dmidecode -t 17` lists the ECC UDIMMs as `SODIMM`. Size, speed, part number and ECC read correctly. |
 | Power after outage | Untested. The build is set to return to the previous state. |
 | LAN bypass switching | Untested on purpose. The bypass is never turned on, and only its registers were read. |
 | J5 USB 3.0 header | Untested |
