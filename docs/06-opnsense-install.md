@@ -36,7 +36,7 @@ To check the install, run `opnsense-version`. `sysctl machdep.bootmethod` should
 
 ## Settings worth changing
 
-These are optional, but each one fixes something you'd otherwise notice later.
+These OPNsense changes are optional, but each one fixes something you'd otherwise notice later.
 
 | Where | Setting | Why |
 |---|---|---|
