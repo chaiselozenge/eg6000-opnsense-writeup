@@ -14,7 +14,7 @@ This repository records the whole build: the hardware inside, the jumpers that m
 
 Top to bottom: the WatchGuard Firebox M370, Nomadix EG 6000, WatchGuard Firebox M570 and Nomadix AG 5900. Click the photo for full size.
 
-In my opinion, these are the picks on this Lanner platform. Prices are what I paid. Used sellers ask for more and prices vary, but always negotiate.
+In my opinion, these are the picks on this Lanner platform. Prices are what I paid in Q4 2026. Used sellers ask for more and prices vary, but always negotiate.
 
 | Box | What I paid | HW Gen | Best for |
 |---|---|---|---|
