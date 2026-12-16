@@ -55,7 +55,7 @@ No feature that works on the stock BIOS is known to fail under this build. These
 
 | Item | Status |
 |---|---|
-| Setup menu | None. SeaBIOS has no settings menu, so the fan curve, power-after-outage and other choices are fixed when the image is built. Changing one means a rebuild and a reflash. |
+| BIOS setup menu | None. SeaBIOS has no settings menu, so the fan curve, power-after-outage and other choices are fixed when the image is built. |
 | ISM802A, 8 ports | Needs J1 set to x8 + x4 + x4. With the factory J1, only 4 ports show, the same as on the stock BIOS. |
 | Memory form factor in SMBIOS | Cosmetic. `dmidecode -t 17` lists the ECC UDIMMs as `SODIMM`. Size, speed, part number and ECC read correctly. |
 | Power after outage | Untested. The build is set to return to the previous state. |

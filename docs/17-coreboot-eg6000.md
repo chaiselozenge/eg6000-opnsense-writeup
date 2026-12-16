@@ -47,10 +47,9 @@ Checked under OPNsense and Linux, with a Xeon E3-1240 v6 and one 4 GB Transcend 
 | Item | Status |
 |---|---|
 | TPM | Not supported. A module on `JTPM1` works on the stock BIOS, see [section 2](02-jumpers-and-headers.md#jtpm1-tpm-header-2x6), but this build doesn't expose it. |
-| Setup menu | None. SeaBIOS has no settings menu, so every setting is fixed when the image is built. Changing one means a rebuild and a reflash. |
+| BIOS setup menu | None. SeaBIOS has no settings menu, so every setting is fixed when the image is built. |
 | ISM802A, 8 ports | Needs J2 and J3 both on 2-3, see [section 2](02-jumpers-and-headers.md#j2j3-lane-split-matrix-measured). With J3 on 1-2, only 4 ports show, the same as on the stock BIOS. |
-| DIMM part number on units with relays | Not read. On a unit with LAN bypass relays, address `0x37` answers, so the port skips SPD page 1 and the part number stays blank. Memory init doesn't need it. See [Memory](#memory). |
-| Units with LAN bypass relays | Untested. Only the second EG 6000, which has no relays, has run coreboot. |
+| Units with LAN bypass relays | Untested |
 | Other CPUs | Untested. Only the Xeon E3-1240 v6 was checked, not the stock Core i3-7101E or a Skylake Xeon. |
 | More than one DIMM | Untested. Only channel A DIMM 0 was fitted. |
 | mSATA slot | Untested |
