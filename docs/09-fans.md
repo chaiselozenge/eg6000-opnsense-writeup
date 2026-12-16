@@ -4,15 +4,15 @@
 
 **Clean the fans before you rely on the box.** These units come out of service after years of running, and their fans are often dusty or worn. Blow them out with compressed air. Hold each fan's blades still while you do, so the air doesn't spin the fan past its rated speed.
 
-**A high-pitched whine usually means a fan bearing is failing.** I've personally heard the whine on the AG 5900 and the M570 fans, but not the M370 or the EG 6000. It's likely down to the number of years of active use. Before complaining, find the noisy one by powering the box off, disconnect all but one fan, put the power back on and listen. Repeat for each fan to isolate and hopefully replace the worst ones.
+**A high-pitched whine usually means a fan bearing is failing.** The whine has shown up on the AG 5900 and the M570 fans, but not the M370 or the EG 6000. It's likely down to the number of years of active use. Before complaining, find the noisy one by powering the box off, disconnect all but one fan, put the power back on and listen. Repeat for each fan to isolate and hopefully replace the worst ones.
 
 > **Off-the-shelf PC fans aren't a drop-in replacement.** These boxes use 5-pin fan headers, while typical PC fans use 3-pin or 4-pin connectors. A PC fan needs its wiring changed to match the pinout in [section 2](02-jumpers-and-headers.md): pin 1 GND, pin 2 +12 V, pin 3 tachometer, pin 5 PWM, with pin 4 unused. Also check that a replacement moves as much air as the original, since 1U fans spin much faster than typical case fans.
 >
-> In [the Netgate M370 thread](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370/177), users report that Noctua NF-A4x20 PWM fans work in the WatchGuard boxes once the PWM wire moves from pin 4 to pin 5 of the connector. Left on pin 4, they run at full speed. One user also cut the connector's key off to make it fit. I've confirmed the pin move on an M370 with a standard 4-pin PWM fan. I haven't tried the Noctuas, and the same thread warns that the Noctuas move less air than the stock fans.
+> In [the Netgate M370 thread](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370/177), users report that Noctua NF-A4x20 PWM fans work in the WatchGuard boxes once the PWM wire moves from pin 4 to pin 5 of the connector. Left on pin 4, they run at full speed. One user also cut the connector's key off to make it fit. The pin move is confirmed on an M370 with a standard 4-pin PWM fan. The Noctuas are untested here, and the same thread warns that the Noctuas move less air than the stock fans.
 
 ## EG 6000
 
-The EG 6000's two fans run at about 3,400–3,500 RPM under the BIOS's Smart Fan curve, and they're quiet out of the box. I didn't change anything, and the heat results in [section 1](01-hardware.md) use the stock fans.
+The EG 6000's two fans run at about 3,400–3,500 RPM under the BIOS's Smart Fan curve, and they're quiet out of the box. Nothing was changed, and the heat results in [section 1](01-hardware.md) use the stock fans.
 
 ### WGXepc fan control
 
@@ -67,10 +67,10 @@ kenv smbios.system.product="$ORIG" > /dev/null
 
 To check it, reboot, then run steps 1–3 above with `WGXepc -f`. The minimum should read your `FLOOR` value. To remove the setting, delete the file and reboot.
 
-I kept the stock value on the EG 6000, because it's already quiet, so I haven't run this exact hook on it. The M570 has used the same approach since October 2026. Its hook is a single line `/root/WGXepc -f 1e` because `WGXepc` recognizes the M570 without needing a name swap.
+The EG 6000 keeps the stock value, because it's already quiet, so this exact hook hasn't run on it. The M570 uses the same approach, but its hook is a single line `/root/WGXepc -f 1e` because `WGXepc` recognizes the M570 without needing a name swap.
 
 ### Room for more fans
 
 **The two fitted fans do all the CPU and RAM cooling.** A pair of air guides in the case routes air across the RAM and the CPU heatsink to the two middle fan positions.
 
-The case has two more fan positions, one on each side of the middle pair, and the board has two free fan headers out of four. See [section 2](02-jumpers-and-headers.md) for the 5-pin pinout. A fan in an outer position sits outside the air guides, so it wouldn't cool the CPU or RAM. In theory, it could pull air from the front expansion bay and the area around the rear PCIe slot instead, which might help a hot add-in card such as the X550. I haven't tried it.
+The case has two more fan positions, one on each side of the middle pair, and the board has two free fan headers out of four. See [section 2](02-jumpers-and-headers.md) for the 5-pin pinout. A fan in an outer position sits outside the air guides, so it wouldn't cool the CPU or RAM. In theory, it could pull air from the front expansion bay and the area around the rear PCIe slot instead, which might help a hot add-in card such as the X550. This is untested.

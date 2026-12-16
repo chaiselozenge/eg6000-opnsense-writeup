@@ -14,7 +14,7 @@ This repository records the whole build: the hardware inside, the jumpers that m
 
 Top to bottom: the WatchGuard Firebox M370, Nomadix EG 6000, WatchGuard Firebox M570 and Nomadix AG 5900. Click the photo for full size.
 
-In my opinion, these are the picks on this Lanner platform. Prices are what I paid. Used sellers ask for more and prices vary, but always negotiate.
+In my opinion, these are the picks on this Lanner platform. Prices are what I paid in Q4 2026. Used sellers ask for more and prices vary, but always negotiate.
 
 | Box | What I paid | HW Gen | Best for |
 |---|---|---|---|
@@ -60,7 +60,7 @@ You'll need a Phillips screwdriver, a CR2032 coin cell, compressed air or a soft
 2. [Jumpers and headers](docs/02-jumpers-and-headers.md): includes the undocumented J2 lane-split jumper and where the reset pinhole is wired
 3. [PCIe slots and NIC numbering](docs/03-pcie-and-nics.md): includes the tested front modules
 4. [BIOS console redirection](docs/04-bios-console-redirection.md): patching the BIOS settings with a Raspberry Pi Pico, or with AMI's flash tool from a Windows PE stick
-5. [BIOS settings](docs/05-bios-settings.md): what Setup offers, and what I chose
+5. [BIOS settings](docs/05-bios-settings.md): what Setup offers, and what was chosen
 6. [Installing OPNsense](docs/06-opnsense-install.md): serial install, first boot, settings worth changing
 7. [Front LCD](docs/07-lcd.md): includes using the reset switch to wake the backlight
 8. [Status LED as a WAN indicator](docs/08-status-led.md)
@@ -79,11 +79,11 @@ You'll need a Phillips screwdriver, a CR2032 coin cell, compressed air or a soft
 
 - **Text and images:** [CC BY 4.0](LICENSE). You're welcome to reuse and adapt them, with credit to this repository.
 - **Code:** the small helper programs and scripts the pages use, such as the reset switch readers, are in [eg6000-opnsense](https://github.com/chaiselozenge/eg6000-opnsense) under the BSD 2-Clause license.
-- **Not included:** Lanner and Nomadix manuals or BIOS images. They aren't mine to redistribute, so the pages link to them when available.
+- **Not included:** Lanner and Nomadix manuals or BIOS images. They aren't redistributable here, so the pages link to them when available.
 
 Thanks to the people behind these projects:
 
-| Project | What I used it for |
+| Project | What it's used for |
 |---|---|
 | [pfSense on Watchguard M370](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370), Netgate forum | The starting point: the M570's custom BIOS, expansion options, and years of shared findings on this platform |
 | [WGXepc](https://github.com/stephenw10/WGXepc) | The status LED and fan control |

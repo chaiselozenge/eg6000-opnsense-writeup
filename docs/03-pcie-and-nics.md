@@ -11,7 +11,7 @@
 
 ## Front module: Lanner NCS2-ISM802A (tested)
 
-I used it for testing, as I don't need extra 1GBe ports. If you do, here's what to expect.
+It served for testing only, since this build doesn't need extra 1GBe ports. If you do, here's what to expect.
 
 The ISM802A has 8 × 1 GbE SFP ports on two Intel i350 controllers. It has a standard x8 edge connector. It needs J2 and J3 on 2-3 to show all 8 ports. J3 ships on 1-2, so move it. See [section 2](02-jumpers-and-headers.md).
 
@@ -24,8 +24,6 @@ With the module fitted, Setup shows root port 0:1:1 at **x4 Gen2**. That's the i
 The IXM407A has 4 × 10 GbE SFP+ ports on one Intel X710 controller.
 
 On the EG 6000 with a RC-75842 adapter, `pciconf -lc ixl0` shows `link x8(x8) speed 8.0(8.0)`, so it runs at the X710's full x8 PCIe 3.0. It uses the `ixl` driver, so its ports are `ixl0`–`ixl3` and the onboard ports keep their `igb0`–`igb7` names.
-
-**TODO:** routing speed test. Route at full speed between two of the module's ports, and record throughput, CPU load and heat.
 
 ## Front module: Lanner NCS2-IXM405A (tested)
 
@@ -44,8 +42,6 @@ To check the link and the port count:
 pciconf -lc pci0:0:1:1 | grep link
 pciconf -l | grep -c ix
 ```
-
-**TODO:** routing speed test, as for the IXM407A.
 
 ## NIC numbering under OPNsense
 

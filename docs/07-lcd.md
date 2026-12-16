@@ -5,7 +5,7 @@ The front display is a Lanner 20x2 character LCD on the board's parallel port, a
 ## Prerequisites
 
 - **Parallel Port Enabled in the BIOS**, at 378/IRQ5. It's on by default.
-- **OPNsense plugin `os-lcdproc-sdeclcd`.** I tested version 1.1_1, with lcdproc 0.5.9_1, on FreeBSD 15.1.
+- **OPNsense plugin `os-lcdproc-sdeclcd`.** Tested with version 1.1_1, with lcdproc 0.5.9_1, on FreeBSD 15.1.
 
 To check that the port exists, run `dmesg | grep ppc`. It should show `ppc0` at 0x378, IRQ 5.
 
@@ -49,7 +49,7 @@ The patched lcdproc 0.5.9 file's SHA-256 is `5b00f63d012742b59fbb73b24de89cc25ad
 
 ## Optional: wake the backlight using the front reset switch
 
-This step is optional. It turns the front reset switch into a "light the panel for 30 seconds" button, with the stock LCD driver. I tested it on both the EG 6000 and the AG 5900, and it works on either box.
+This step is optional. It turns the front reset switch into a "light the panel for 30 seconds" button, with the stock LCD driver. It's tested on both the EG 6000 and the AG 5900, and works on either box.
 
 * Each button press restarts LCDd. The panel shows the goodbye and welcome text for a split second, and then the screen cycle starts over from the first screen.
 * You'll only see what's displayed with a backlight for 30 seconds after a button press. Keep the total number of screens `WaitTime` under about 25 seconds. See [Fit the screens into 30 seconds](#fit-the-screens-into-30-seconds).
@@ -219,7 +219,7 @@ LCDd shows each screen for `WaitTime` seconds, set in `/usr/local/etc/LCDd-sdecl
 
 ## Choose screens
 
-The lcdproc client picks screens by letter: C P G M S L D I U T K N O A B. I use **I M U G**.
+The lcdproc client picks screens by letter: C P G M S L D I U T K N O A B. This setup uses **I M U G**.
 
 **Once `/usr/local/etc/lcdproc.conf` exists, the screens you choose are added to the client's defaults instead of replacing them.** The defaults are CPU, Memory, Load, TimeDate and About. To turn off the ones you don't want, add sections like these to `lcdproc.conf`:
 

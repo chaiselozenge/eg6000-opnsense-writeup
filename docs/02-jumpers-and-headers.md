@@ -58,7 +58,7 @@ Connect at 115200 8N1. The pinout matches the common Cisco RJ45 console layout, 
 
 ## J18: internal COM2, 2x5 header
 
-The manual lists only 8 signals. Their order matches the common DTK pinout, so pin 9 is probably GND. I inferred that and didn't measure it. Pin 10 is the key.
+The manual lists only 8 signals. Their order matches the common DTK pinout, so pin 9 is probably GND. That's inferred, not measured. Pin 10 is the key.
 
 | Pin | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -70,7 +70,7 @@ Lanner's factory programming port for the BIOS flash chip. A Raspberry Pi Pico o
 
 ## Internal USB 3 header
 
-The blue internal USB 3 header sits very close to the front module cage. To use it, I recommend a right-angle adapter cable for a USB 3 header. I found mine on Amazon as "Motherboard header to USB 3.0 dual ports Left angled" and paid about $10. The motherboard header is keyed toward the CPU, so the angled plug routes the cable along the edge of the module cage instead of straight up. This also keeps the USB cables clear of the PCIe extension cable that runs to the rear NIC. Check that the plug turns the cable sideways before you buy. A USB 3.2 stick on the header linked at SuperSpeed 5 Gbps and read 126 MB/s with `dd`, against 35 MB/s for a USB 2 stick.
+The blue internal USB 3 header sits very close to the front module cage. To use it, a right-angle adapter cable for a USB 3 header is recommended, sold as "Motherboard header to USB 3.0 dual ports Left angled". The motherboard header is keyed toward the CPU, so the angled plug routes the cable along the edge of the module cage instead of straight up. This also keeps the USB cables clear of the PCIe extension cable that runs to the rear NIC. Check that the plug turns the cable sideways before you buy. A USB 3.2 stick on the header linked at SuperSpeed 5 Gbps and read 126 MB/s with `dd`, against 35 MB/s for a USB 2 stick.
 
 <a href="../images/eg6000-usb3-knockouts.jpg"><img src="../images/eg6000-usb3-knockouts.jpg" width="400" alt="Inside the EG 6000 near the rear panel. A right-angle plug on the JUSB1 header next to the front module cage feeds two cables that loop over the right-angle adapter to two USB 3 ports mounted in rear knockouts. The middle knockout, shaped for a serial or VGA connector, is still covered."></a>
 
@@ -80,7 +80,7 @@ To bring the J18 serial, VGA1 or USB 3 headers outside the case, use one of the 
 
 ## VGA1: 2x6 header, pin 8 removed as the key
 
-I didn't test this header, and once the BIOS is on the serial console you don't need it. The board reportedly has no onboard video without Lanner's optional OPMA card, which claims to add IPMI remote management and VGA.
+This header is untested, and once the BIOS is on the serial console you don't need it. The board reportedly has no onboard video without Lanner's optional OPMA card, which claims to add IPMI remote management and VGA.
 
 ## JTPM1: TPM header, 2x6
 
@@ -105,7 +105,7 @@ dmesg | grep -i tpm
 | Control | Behavior |
 |---|---|
 | Top LED | Power |
-| Middle LED | System status. I use it as a WAN light. See [section 8](08-status-led.md). |
+| Middle LED | System status. Used here as a WAN light. See [section 8](08-status-led.md). |
 | Bottom LED | Disk activity |
-| Reset pinhole | With J6 on 2-3, the default, the switch is a plain input. Pressing it does nothing. Software has to read it, and OPNsense doesn't see it. With some code, I use the switch to wake the LCD backlight. See [section 7](07-lcd.md#optional-wake-the-backlight-with-the-reset-switch). |
+| Reset pinhole | With J6 on 2-3, the default, the switch is a plain input. Pressing it does nothing. Software has to read it, and OPNsense doesn't see it. With some code, the switch can wake the LCD backlight. See [section 7](07-lcd.md#optional-wake-the-backlight-with-the-reset-switch). |
 | Rear power switch | Performs a proper shutdown of OPNsense |

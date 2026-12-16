@@ -1,10 +1,10 @@
 # 8. Status LED as a WAN indicator
 
-The front panel has three LEDs: power at the top, system status in the middle and disk at the bottom. I use the middle LED as an internet up/down light. It's solid green while the WAN gateway is up, and blinks red about once a second while it's down. On the Nomadix boxes, the EG 6000 and the AG 5900, WGXepc's red shows as amber, so the LED blinks amber there. The WatchGuard Fireboxes show a true red.
+The front panel has three LEDs: power at the top, system status in the middle and disk at the bottom. The middle LED serves here as an internet up/down light. It's solid green while the WAN gateway is up, and blinks red about once a second while it's down. On the Nomadix boxes, the EG 6000 and the AG 5900, WGXepc's red shows as amber, so the LED blinks amber there. The WatchGuard Fireboxes show a true red.
 
 ## Prerequisites
 
-- **WGXepc**, from the [WGXepc repository](https://github.com/stephenw10/WGXepc). I used the prebuilt `WGXepc64` binary at commit `620d7d3`, installed as `/usr/local/sbin/WGXepc` with mode 755.
+- **WGXepc**, from the [WGXepc repository](https://github.com/stephenw10/WGXepc). Tested with the prebuilt `WGXepc64` binary at commit `620d7d3`, installed as `/usr/local/sbin/WGXepc` with mode 755.
 - **A WAN gateway monitored by OPNsense.** The script reads the gateway status that dpinger already tracks. The gateway here is named `WAN_DHCP`.
 
 ## How the LED is driven
@@ -19,7 +19,7 @@ The LED is wired to the Nuvoton NCT6776 Super I/O chip at port 0x2e: logical dev
 
 The LED has no hardware blink. WGXepc agrees: on an M370, `WGXepc -l green_flash` replies `Flashing is not available on the M370/470/570/670`, although its help lists flash modes for older Fireboxes. FreeBSD's `nctgpio` driver doesn't support the NCT6776, so there's no `/dev/gpioc0` to use instead.
 
-The NCT6776 has its own LED blink logic, but it doesn't blink this LED. I tested it on an M370: the chip's yellow-LED control register, LDN 0A CR F8, is read-only there, and no setting of the green-LED register, LDN 0A CR F7, made the LED blink, with or without the LED pins switched to their LED function in LDN 07 CR EC. Clearing bit 7 of F7 while bit 6 is set turns the LED off until F7 goes back to its BIOS value, `c0`. A script can still make the LED blink by switching it between a color and `off` in a loop, which is what `wanled.sh` below does.
+The NCT6776 has its own LED blink logic, but it doesn't blink this LED. Tested on an M370: the chip's yellow-LED control register, LDN 0A CR F8, is read-only there, and no setting of the green-LED register, LDN 0A CR F7, made the LED blink, with or without the LED pins switched to their LED function in LDN 07 CR EC. Clearing bit 7 of F7 while bit 6 is set turns the LED off until F7 goes back to its BIOS value, `c0`. A script can still make the LED blink by switching it between a color and `off` in a loop, which is what `wanled.sh` below does.
 
 WGXepc already controls this LED on the WatchGuard M370, M470 and M570, which use the same Lanner board. WGXepc recognises those Fireboxes when `smbios.system.product` is `NCB-4210WG`, so on the EG 6000 it refuses to run.
 
