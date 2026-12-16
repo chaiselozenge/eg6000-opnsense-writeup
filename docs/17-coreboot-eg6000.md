@@ -41,7 +41,22 @@ Checked under OPNsense and Linux, with a Xeon E3-1240 v6 and one 4 GB Transcend 
 | Storage and USB | SATA, and the front USB 3 ports at 5 Gbps |
 | Fans and watchdog | Both work. The watchdog needs `kldload wbwd` under OPNsense, as on the stock BIOS. |
 | LAN bypass | The firmware never writes to the bypass controller. See [Memory](#memory). |
-| Not supported | The TPM header. A module works on the stock BIOS, see [section 2](02-jumpers-and-headers.md#jtpm1-tpm-header-2x6), but this build doesn't expose it. The OPMA slot is untested. |
+
+## What doesn't work, or isn't tested
+
+| Item | Status |
+|---|---|
+| TPM | Not supported. A module on `JTPM1` works on the stock BIOS, see [section 2](02-jumpers-and-headers.md#jtpm1-tpm-header-2x6), but this build doesn't expose it. |
+| Setup menu | None. SeaBIOS has no settings menu, so every setting is fixed when the image is built. Changing one means a rebuild and a reflash. |
+| ISM802A, 8 ports | Needs J2 and J3 both on 2-3, see [section 2](02-jumpers-and-headers.md#j2j3-lane-split-matrix-measured). With J3 on 1-2, only 4 ports show, the same as on the stock BIOS. |
+| DIMM part number on units with relays | Not read. On a unit with LAN bypass relays, address `0x37` answers, so the port skips SPD page 1 and the part number stays blank. Memory init doesn't need it. See [Memory](#memory). |
+| Units with LAN bypass relays | Untested. Only the second EG 6000, which has no relays, has run coreboot. |
+| Other CPUs | Untested. Only the Xeon E3-1240 v6 was checked, not the stock Core i3-7101E or a Skylake Xeon. |
+| More than one DIMM | Untested. Only channel A DIMM 0 was fitted. |
+| mSATA slot | Untested |
+| Power after outage | Untested. The build is set to return to the previous state. |
+| J18 serial port B | Untested. It's set up, but nothing was connected to it. |
+| OPMA slot | Untested |
 
 ## How the build is set up
 

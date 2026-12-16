@@ -1,6 +1,6 @@
 # 16. coreboot on the AG 5900
 
-The AG 5900 runs coreboot with a SeaBIOS payload, in place of its 2015 AMI BIOS. Every feature I checked works, including turbo, which the stock BIOS never turns on. It uses a new coreboot port for the Lanner MB-7584 board. The port was written with Claude, Anthropic's AI assistant.
+The AG 5900 runs coreboot with a SeaBIOS payload, in place of its 2015 AMI BIOS. Every feature checked works, including turbo, which the stock BIOS never turns on. It uses a new coreboot port for the Lanner MB-7584 board. The port was written with Claude, Anthropic's AI assistant.
 
 > **Warning:** This replaces the whole BIOS. Keep a verified full-chip read of the stock BIOS and the Pico programmer at hand before the first flash. Without them, a coreboot build that doesn't start can't be undone.
 
@@ -44,6 +44,25 @@ Checked under OPNsense after booting coreboot, with the stock CPU and memory: th
 | Storage and USB | SATA, the CompactFlash slot and USB |
 | Fans and watchdog | Both work |
 | LAN bypass | The bypass controller's registers read the same as on the stock BIOS, see [section 10](10-lan-bypass.md) |
+
+### Xeon E3-1220 v3
+
+The same coreboot image also runs a Xeon E3-1220 v3, swapped in for the Core i3-4330 with no rebuild. OPNsense sees all 4 cores, CPU frequency scaling works, and `coretemp` reads 27 to 28 °C at idle. The box draws about 28 W at the wall at idle.
+
+## What doesn't work, or isn't tested
+
+No feature that works on the stock BIOS is known to fail under this build. These are the limits, and what hasn't been checked yet.
+
+| Item | Status |
+|---|---|
+| Setup menu | None. SeaBIOS has no settings menu, so the fan curve, power-after-outage and other choices are fixed when the image is built. Changing one means a rebuild and a reflash. |
+| ISM802A, 8 ports | Needs J1 set to x8 + x4 + x4. With the factory J1, only 4 ports show, the same as on the stock BIOS. |
+| ECC with the Xeon | Untested. ECC was checked with the Core i3-4330 only. |
+| Power after outage | Untested. The build is set to return to the previous state. |
+| LAN bypass switching | Untested on purpose. The bypass is never turned on, and only its registers were read. |
+| J5 USB 3.0 header | Untested |
+| J18 serial port B | Untested. It's set up, but nothing was connected to it. |
+| OPMA slot | Untested |
 
 ## How the build is set up
 
@@ -107,7 +126,7 @@ The CPU fan runs the stock curve: SMART FAN IV on the CPU's PECI temperature, 50
 
 Interrupt routing and the USB 2 port settings were copied from the stock BIOS with coreboot's `autoport` tool. The USB port lengths are estimates.
 
-The images hold the Management Engine and GbE regions read from this board, including its MAC address, so I don't publish them. Build your own from your board's stock read.
+The images hold the Management Engine and GbE regions read from this board, including its MAC address, so they aren't published. Build your own from your board's stock read.
 
 ## Flash and recover
 
