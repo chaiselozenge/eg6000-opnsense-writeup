@@ -6,11 +6,13 @@
 
 **A high-pitched whine usually means a fan bearing is failing.** The whine has shown up on the AG 5900 and the M570 fans, but not the M370 or the EG 6000. It's likely down to the number of years of active use. Before complaining, find the noisy one by powering the box off, disconnect all but one fan, put the power back on and listen. Repeat for each fan to isolate and hopefully replace the worst ones.
 
-> **Off-the-shelf PC fans aren't a drop-in replacement.** These boxes use 5-pin fan headers, while typical PC fans use 3-pin or 4-pin connectors. A PC fan needs its wiring changed to match the pinout in [section 2](02-jumpers-and-headers.md): pin 1 GND, pin 2 +12 V, pin 3 tachometer, pin 5 PWM, with pin 4 unused. Also check that a replacement moves as much air as the original, since 1U fans spin much faster than typical case fans.
->
-> The Delta FFB0412UHN-C has worked well here as a replacement. It's a 40 mm, 12 V, 0.81 A fan rated for about 27.1 cubic feet per minute, or CFM, at 18,500 RPM. It's easy to find as new old stock and as a used Dell workstation part. Like any PWM fan in these boxes, it needs its PWM wire moved from pin 4 to pin 5.
->
-> In [the Netgate M370 thread](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370/177), users report that Noctua NF-A4x20 PWM fans work in the WatchGuard boxes once the PWM wire moves from pin 4 to pin 5 of the connector. Left on pin 4, they run at full speed. One user also cut the connector's key off to make it fit. The pin move is confirmed on an M370 with a standard 4-pin PWM fan. The Noctuas are untested here, and the same thread warns that the Noctuas move less air than the stock fans.
+## Replacement fans
+
+**Off-the-shelf PC fans aren't a drop-in replacement.** These boxes use 5-pin fan headers, while typical PC fans use 3-pin or 4-pin connectors. A PC fan needs its wiring changed to match the pinout in [section 2](02-jumpers-and-headers.md): pin 1 GND, pin 2 +12 V, pin 3 tachometer, pin 5 PWM, with pin 4 unused. Also check that a replacement moves as much air as the original, since 1U fans spin much faster than typical case fans.
+
+The Delta FFB0412UHN-C has worked well here as a replacement. It's a 40 mm, 12 V, 0.81 A fan rated for about 27.1 cubic feet per minute, or CFM, at 18,500 RPM. It's easy to find as new old stock and as a used Dell workstation part. Like any PWM fan in these boxes, it needs its PWM wire moved from pin 4 to pin 5.
+
+In [the Netgate M370 thread](https://forum.netgate.com/topic/140213/pfsense-on-watchguard-m370/177), users report that Noctua NF-A4x20 PWM fans work in the WatchGuard boxes once the PWM wire moves from pin 4 to pin 5 of the connector. Left on pin 4, they run at full speed. One user also cut the connector's key off to make it fit. The pin move is confirmed on an M370 with a standard 4-pin PWM fan. The Noctuas are untested here, and the same thread warns that the Noctuas move less air than the stock fans.
 
 ## EG 6000
 
