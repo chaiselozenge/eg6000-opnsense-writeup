@@ -16,7 +16,7 @@ The Delta FFB0412UHN-C has worked well as a replacement. Its [datasheet](https:/
 
 <a href="../images/fan-connector-delta-vs-lanner-labeled.jpg"><img src="../images/fan-connector-delta-vs-lanner-labeled.jpg" width="400" alt="Two fan connectors side by side. Top: the Delta 4-pin PWM plug with black, red, blue and yellow wires, labeled pin 4 PWM, move to 5; pin 3 tach; pin 2 +12 V; pin 1 GND. Bottom: the stock Lanner 5-pin plug with blue, empty, yellow, red and black positions, labeled pin 5 PWM, pin 4 unused, pin 3 tach, pin 2 +12 V, pin 1 GND."></a>
 
-The Delta's 4-pin plug, top, next to the stock Lanner 5-pin plug, bottom. The wire colors don't match between the two, so go by pin position, not color. On this Delta, the black wire is PWM, and it moves from pin 4 to pin 5. Click the photo for full size, or see the [unlabeled photo](../images/fan-connector-delta-vs-lanner.jpg).
+The Delta's 4-pin plug, top, next to the stock Lanner 5-pin plug, bottom. The wire colors don't match between the two, so go by pin position, not color. On this Delta, the black wire is PWM, and it moves from pin 4 to pin 5. The other three wires stay where they are, and the BIOS reads the fan's RPM. Click the photo for full size, or see the [unlabeled photo](../images/fan-connector-delta-vs-lanner.jpg).
 
 ## EG 6000
 
