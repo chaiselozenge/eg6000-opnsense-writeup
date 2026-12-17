@@ -14,6 +14,10 @@ The stock fan found so far is the SUNON PSD1204PQBX-A.
 
 The Delta FFB0412UHN-C has worked well as a replacement. It's a 40 mm, 12 V, 0.81 A fan rated for about 27.1 cubic feet per minute, or CFM, at 18,500 RPM. Compared with the SUNON, it moves 3.65 CFM more at 500 RPM less, it's 1.4 A-weighted decibels, or dBA, quieter, and it draws 1.2 W less. Fan control on the M370, M470 and M570 works well with it. It's easy to find as new old stock and as a used Dell workstation part. Like any PWM fan in these boxes, it needs its PWM wire moved from pin 4 to pin 5.
 
+<a href="../images/fan-connector-delta-vs-lanner-labeled.jpg"><img src="../images/fan-connector-delta-vs-lanner-labeled.jpg" width="400" alt="Two fan connectors side by side. Top: the Delta 4-pin PWM plug with black, red, blue and yellow wires, labeled pin 4 PWM, move to 5; pin 3 tach; pin 2 +12 V; pin 1 GND. Bottom: the stock Lanner 5-pin plug with blue, empty, yellow, red and black positions, labeled pin 5 PWM, pin 4 unused, pin 3 tach, pin 2 +12 V, pin 1 GND."></a>
+
+The Delta's 4-pin plug, top, next to the stock Lanner 5-pin plug, bottom. The wire colours don't match between the two, so go by pin position, not colour. On this Delta, the black wire is PWM, and it moves from pin 4 to pin 5. Click the photo for full size, or see the [unlabeled photo](../images/fan-connector-delta-vs-lanner.jpg).
+
 ## EG 6000
 
 The EG 6000's two fans run at about 3,400–3,500 RPM under the BIOS's Smart Fan curve, and they're quiet out of the box. Nothing was changed, and the heat results in [section 1](01-hardware.md) use the stock fans.
