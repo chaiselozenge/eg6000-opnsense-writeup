@@ -25,6 +25,32 @@ The IXM407A has 4 × 10 GbE SFP+ ports on one Intel X710 controller.
 
 On the EG 6000 with a RC-75842 adapter, `pciconf -lc ixl0` shows `link x8(x8) speed 8.0(8.0)`, so it runs at the X710's full x8 PCIe 3.0. It uses the `ixl` driver, so its ports are `ixl0`–`ixl3` and the onboard ports keep their `igb0`–`igb7` names.
 
+### Copper 10GBASE-T SFP+ module
+
+**A copper 10GBASE-T SFP+ module runs at full 10 Gb/s in the IXM407A.** The X710 accepted it with no unsupported-module error, and it carried 9.41 Gb/s each way for 10 minutes with no link drops and no lost packets.
+
+The module is sold as part number SFP-10G-T, with the vendor name "OEM". It reports itself to the X710 as a 10GBASE-SR fiber module with an LC connector. That might be why the X710 accepts it, but this is a guess. Other brands of copper module might be refused.
+
+The test setup:
+
+- The module in the IXM407A's third port, in the M570, under Ubuntu with the `i40e` driver and X710 firmware NVM 6.01.
+- A copper cable to the HPE 562T in the second EG 6000, which linked at `10Gbase-T`.
+- `iperf3` with 4 TCP streams, 10 minutes in each direction.
+
+| Check | Result |
+|---|---|
+| Throughput | 9.41 Gb/s each way, for 10 minutes |
+| Link | 10 Gb/s, no drops |
+| CRC errors | None on either end |
+| Packets lost on the link | None of about 48.8 million over 60 s each way, by the port counters on both ends |
+| Module temperature, idle with a link | 40.6 to 45.7 °C, average 42.6 °C |
+| Module temperature, 10 minutes at full speed | Highest 43.9 °C, leveling off near 41 °C |
+| An unlinked fiber module in the next port | 32.1 °C |
+
+The temperatures come from the module's own sensor. Full-speed traffic didn't heat the module. The case temperature wasn't measured. TCP resent about 0.03 to 0.04 % of segments, but those were duplicates caused by reordering inside the two hosts, not loss on the link.
+
+Not tested yet: the module under OPNsense's `ixl` driver, two copper modules side by side, and copper modules in the IXM405A.
+
 ## Front module: Lanner NCS2-IXM405A (tested)
 
 The IXM405 has 4 × 10 GbE SFP+ ports. Unlike the IXM407A, it carries two heatsinks: one over each of its two Intel 82599ES dual-port controllers. A PLX PEX 8724 PCIe Gen3 switch sits between the edge connector and the two controllers, so the module needs only one link from the host and doesn't depend on the lane split.
