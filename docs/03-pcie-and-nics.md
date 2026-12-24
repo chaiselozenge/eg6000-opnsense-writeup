@@ -47,7 +47,7 @@ The test setup:
 | Module temperature, 10 minutes at full speed | Highest 43.9 °C, leveling off near 41 °C |
 | A temperature reading from an unlinked module in the next port | 32.1 °C |
 
-The temperatures come from the module's own sensor. Full-speed traffic didn't heat the module. The case temperature wasn't measured. TCP resent about 0.03 to 0.04 % of segments, but those were duplicates caused by reordering inside the two hosts, not loss on the link.
+The temperatures come from the module's own sensor. Full-speed traffic didn't heat the module.
 
 Not tested yet: the module under OPNsense's `ixl` driver, two copper modules side by side, and copper modules in the IXM405A.
 
