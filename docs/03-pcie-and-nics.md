@@ -27,9 +27,7 @@ On the EG 6000 with a RC-75842 adapter, `pciconf -lc ixl0` shows `link x8(x8) sp
 
 ### Copper 10GBASE-T SFP+ module
 
-**A copper 10GBASE-T SFP+ module runs at full 10 Gb/s in the IXM407A.** The X710 accepted it with no unsupported-module error, and it carried 9.41 Gb/s each way for 10 minutes with no link drops and no lost packets.
-
-The module is an H!Fiber 10Gb copper SFP+, sold for about $30 as compatible with Cisco, Ubiquiti and MikroTik. Its memory reads vendor name "OEM" and part number SFP-10G-T. It reports itself to the X710 as a 10GBASE-SR fiber module with an LC connector.
+The module is an H!Fiber 10Gb copper SFP+, sold for about $30 as compatible with Cisco, Ubiquiti and MikroTik. Its memory reads vendor name "OEM" and part number SFP-10G-T. It reports itself to the X710 as a 10GBASE-SR fiber module with an LC connector. The X710 accepted it with no unsupported-module error, and it carried 9.41 Gb/s each way for 10 minutes with no link drops and no lost packets.
 
 The test setup:
 
