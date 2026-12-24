@@ -45,7 +45,7 @@ The test setup:
 | Packets lost on the link | None of about 48.8 million over 60 s each way, by the port counters on both ends |
 | Module temperature, idle with a link | 40.6 to 45.7 °C, average 42.6 °C |
 | Module temperature, 10 minutes at full speed | Highest 43.9 °C, leveling off near 41 °C |
-| An unlinked fiber module in the next port | 32.1 °C |
+| A temperature reading from an unlinked module in the next port | 32.1 °C |
 
 The temperatures come from the module's own sensor. Full-speed traffic didn't heat the module. The case temperature wasn't measured. TCP resent about 0.03 to 0.04 % of segments, but those were duplicates caused by reordering inside the two hosts, not loss on the link.
 
